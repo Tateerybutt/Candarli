@@ -1,0 +1,1676 @@
+/* =========================================================
+   DAĞ — PERSONAL FINANCE
+   Inherits colours and design tokens from Çandarli global CSS.
+   ========================================================= */
+
+/* =========================================================
+   01. BASE & RESET
+   ========================================================= */
+
+.dag-container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-bottom: 70px;
+    color: var(--text);
+    font-family: 'Quicksand', sans-serif;
+}
+
+.dag-container *,
+.dag-container *::before,
+.dag-container *::after {
+    box-sizing: border-box;
+}
+
+.dag-container button,
+.dag-container input,
+.dag-container select,
+.dag-container textarea {
+    font: inherit;
+}
+
+.dag-container button {
+    cursor: pointer;
+}
+
+.dag-container a {
+    text-decoration: none;
+}
+
+.dag-container h1,
+.dag-container h2,
+.dag-container h3,
+.dag-container p {
+    margin-top: 0;
+}
+
+.dag-container [hidden],
+.dag-workspace [hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   02. HEADER
+   ========================================================= */
+
+.dag-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin: 20px 0 28px;
+}
+
+.dag-eyebrow {
+    margin-bottom: 7px;
+    color: var(--blue-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.dag-header h1 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.dag-title-dot {
+    color: var(--blue);
+}
+
+.dag-header p {
+    margin: 5px 0 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.dag-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =========================================================
+   03. BUTTONS
+   ========================================================= */
+
+.dag-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.dag-button-primary {
+    color: var(--surface);
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+.dag-button-primary:hover {
+    background: var(--navy-light);
+    border-color: var(--navy-light);
+    transform: translateY(-1px);
+}
+
+.dag-button-secondary {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.dag-button-secondary:hover {
+    color: var(--blue-dark);
+    border-color: var(--blue);
+}
+
+.button-icon {
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* =========================================================
+   04. SECTION NAVIGATION
+   ========================================================= */
+
+.dag-nav {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 5px;
+    margin-bottom: 34px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    scrollbar-width: none;
+}
+
+.dag-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.dag-nav-link {
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.dag-nav-link:hover {
+    color: var(--text);
+    background: var(--background);
+}
+
+.dag-nav-link.active {
+    color: var(--surface);
+    background: var(--navy);
+}
+
+/* =========================================================
+   05. SECTIONS & SECTION HEADINGS
+   ========================================================= */
+
+.dag-section {
+    margin-bottom: 42px;
+    scroll-margin-top: 25px;
+}
+
+.dag-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.dag-section-heading h2 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.dag-section-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.dag-period-selector {
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   06. SUMMARY STATISTICS
+   ========================================================= */
+
+.dag-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dag-stat-card {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: 0.2s ease;
+}
+
+.dag-stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.dag-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.dag-stat-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dag-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.dag-stat-icon.blue,
+.dag-stat-icon.green {
+    color: var(--blue-dark);
+    background: color-mix(in srgb, var(--blue) 16%, var(--surface));
+}
+
+.dag-stat-icon.red {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+.dag-stat-icon.purple {
+    color: var(--text-muted);
+    background: color-mix(in srgb, var(--text-muted) 12%, var(--surface));
+}
+
+.dag-stat-value {
+    color: var(--text);
+    font-size: clamp(19px, 2vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    white-space: nowrap;
+}
+
+.dag-stat-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.dag-stat-positive {
+    color: var(--blue-dark);
+}
+
+.dag-stat-negative {
+    color: var(--danger);
+}
+
+.dag-stat-neutral {
+    color: var(--text-muted);
+}
+
+/* =========================================================
+   07. GENERAL CARDS & SHARED TEXT
+   ========================================================= */
+
+.dag-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.dag-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.dag-card-heading h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.dag-card-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.dag-text-link {
+    color: var(--blue-dark);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.dag-muted-label {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   08. OVERVIEW LAYOUT
+   ========================================================= */
+
+.dag-overview-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 17px;
+}
+
+.dag-recent-card,
+.dag-spending-card {
+    min-height: 310px;
+}
+
+/* =========================================================
+   09. RECENT TRANSACTIONS
+   ========================================================= */
+
+.dag-transaction-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.dag-transaction {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.dag-transaction:last-child {
+    border-bottom: none;
+}
+
+.dag-transaction-icon,
+.dag-table-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    font-size: 16px;
+}
+
+.dag-transaction-icon.food,
+.dag-table-icon.food,
+.dag-transaction-icon.shopping,
+.dag-table-icon.shopping {
+    background: color-mix(in srgb, var(--text-muted) 10%, var(--surface));
+}
+
+.dag-transaction-icon.transport,
+.dag-table-icon.transport {
+    background: color-mix(in srgb, var(--blue) 12%, var(--surface));
+}
+
+.dag-transaction-icon.income,
+.dag-table-icon.income {
+    background: color-mix(in srgb, var(--blue) 14%, var(--surface));
+}
+
+.dag-transaction-icon.savings,
+.dag-table-icon.savings {
+    color: var(--blue-dark);
+    background: color-mix(in srgb, var(--blue) 17%, var(--surface));
+}
+
+.dag-transaction-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.dag-transaction-info strong {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.dag-transaction-info span {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.dag-transaction-amount {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.expense {
+    color: var(--danger) !important;
+}
+
+.income {
+    color: var(--blue-dark) !important;
+}
+
+.savings {
+    color: var(--blue-dark) !important;
+}
+
+/* =========================================================
+   10. SPENDING BREAKDOWN
+   ========================================================= */
+
+.dag-spending-total {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 17px;
+}
+
+.dag-spending-total strong {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.dag-spending-total span {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.dag-spending-bar {
+    display: flex;
+    gap: 3px;
+    height: 9px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border-radius: 20px;
+}
+
+.dag-spending-bar span {
+    display: block;
+    border-radius: 10px;
+}
+
+.bar-food {
+    width: 32%;
+    background: var(--blue);
+}
+
+.bar-shopping {
+    width: 24%;
+    background: var(--text-muted);
+}
+
+.bar-transport {
+    width: 17%;
+    background: var(--blue-dark);
+}
+
+.bar-bills {
+    width: 13%;
+    background: var(--text-muted);
+}
+
+.bar-other {
+    width: 14%;
+    background: var(--border);
+}
+
+.dag-category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.dag-category-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10px;
+}
+
+.dag-category-row>span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.dag-category-row strong {
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.category-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.food-dot {
+    background: var(--blue);
+}
+
+.shopping-dot,
+.bills-dot {
+    background: var(--text-muted);
+}
+
+.transport-dot {
+    background: var(--blue-dark);
+}
+
+.other-dot {
+    background: var(--border);
+}
+
+/* =========================================================
+   11. TRANSACTION TOOLBAR & FILTERS
+   ========================================================= */
+
+.dag-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.dag-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 260px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--background);
+}
+
+.dag-search span {
+    color: var(--text-muted);
+    font-size: 20px;
+}
+
+.dag-search input {
+    width: 100%;
+    padding: 11px 0;
+    border: none;
+    outline: none;
+    color: var(--text);
+    background: transparent;
+    font-size: 11px;
+}
+
+.dag-search input::placeholder {
+    color: var(--text-muted);
+}
+
+.dag-filters {
+    display: flex;
+    gap: 9px;
+}
+
+.dag-filters select {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    color: var(--text);
+    background: var(--surface);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   12. TRANSACTION TABLE
+   ========================================================= */
+
+.dag-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dag-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.dag-table th {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.dag-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.dag-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dag-table tbody tr:hover {
+    background: var(--background);
+}
+
+.dag-table-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dag-table-name strong {
+    display: block;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.dag-table-name small {
+    display: block;
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 9px;
+}
+
+.dag-table-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+}
+
+.dag-no-event {
+    color: var(--text-muted);
+}
+
+.dag-event-tag {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 20px;
+    color: var(--blue-dark);
+    background: color-mix(in srgb, var(--blue) 16%, var(--surface));
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.dag-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 15px;
+    margin-top: 5px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.dag-pagination {
+    display: flex;
+    gap: 5px;
+}
+
+.dag-pagination button {
+    width: 29px;
+    height: 29px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text);
+    background: var(--surface);
+    font-size: 10px;
+}
+
+.dag-pagination button.current {
+    border-color: var(--navy);
+    color: var(--surface);
+    background: var(--navy);
+}
+
+.dag-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   13. ACCOUNTS
+   ========================================================= */
+
+.dag-account-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.dag-account-card {
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.dag-account-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dag-account-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.cash-icon,
+.bank-icon {
+    color: var(--blue-dark);
+    background: color-mix(in srgb, var(--blue) 14%, var(--surface));
+}
+
+.wallet-icon {
+    color: var(--text-muted);
+    background: color-mix(in srgb, var(--text-muted) 12%, var(--surface));
+}
+
+.dag-account-type {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.dag-account-card h3 {
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.dag-account-card p {
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.dag-account-balance {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* =========================================================
+   14. BUDGETS
+   ========================================================= */
+
+.dag-budget-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.dag-budget-top,
+.dag-budget-category {
+    display: flex;
+    align-items: center;
+}
+
+.dag-budget-top {
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.dag-budget-category {
+    gap: 10px;
+    min-width: 0;
+}
+
+.dag-budget-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.dag-budget-icon.food,
+.dag-budget-icon.shopping {
+    background: color-mix(in srgb, var(--text-muted) 10%, var(--surface));
+}
+
+.dag-budget-icon.transport {
+    background: color-mix(in srgb, var(--blue) 12%, var(--surface));
+}
+
+.dag-budget-category h3 {
+    margin: 0 0 4px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.dag-budget-category span {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.dag-budget-status {
+    padding: 5px 8px;
+    border-radius: 20px;
+    color: var(--blue-dark);
+    background: color-mix(in srgb, var(--blue) 14%, var(--surface));
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.dag-budget-status.warning {
+    color: var(--text-muted);
+    background: color-mix(in srgb, var(--text-muted) 12%, var(--surface));
+}
+
+.dag-budget-numbers {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.dag-budget-numbers strong {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.dag-budget-numbers span {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.dag-progress-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--background);
+}
+
+.dag-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--blue-dark);
+}
+
+.warning-fill {
+    background: var(--text-muted);
+}
+
+.dag-budget-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.dag-budget-bottom strong {
+    color: var(--text);
+    font-weight: 800;
+}
+
+/* =========================================================
+   15. EVENTS
+   ========================================================= */
+
+.dag-event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.dag-event-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 270px;
+}
+
+.dag-event-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.dag-event-icon {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.dag-event-icon.trip {
+    color: var(--blue-dark);
+    background: color-mix(in srgb, var(--blue) 16%, var(--surface));
+}
+
+.dag-event-icon.wedding {
+    color: var(--text-muted);
+    background: color-mix(in srgb, var(--text-muted) 12%, var(--surface));
+}
+
+.dag-event-date {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.dag-event-card h3 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.dag-event-card>p {
+    margin-bottom: 18px;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.dag-event-spending {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 10px;
+    margin-top: auto;
+    margin-bottom: 12px;
+}
+
+.dag-event-spending>div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dag-event-spending span {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.dag-event-spending strong {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.dag-event-count {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.dag-event-progress {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--background);
+}
+
+.dag-event-progress div {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--blue-dark);
+}
+
+.dag-event-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 9px;
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.dag-event-bottom strong {
+    color: var(--text);
+    font-weight: 800;
+}
+
+.dag-event-link {
+    align-self: flex-start;
+    margin-top: 18px;
+    color: var(--blue-dark);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.dag-create-event {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 270px;
+    padding: 20px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    background: transparent;
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.dag-create-event:hover {
+    border-color: var(--blue);
+    background: var(--surface);
+}
+
+.dag-create-event>span {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    color: var(--blue-dark);
+    background: var(--background);
+    font-size: 22px;
+}
+
+.dag-create-event strong {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.dag-create-event small {
+    max-width: 190px;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   16. SAVINGS GOALS
+   ========================================================= */
+
+.dag-savings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.dag-savings-icon {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    margin-bottom: 16px;
+    border-radius: 11px;
+    background: var(--background);
+    font-size: 19px;
+}
+
+.dag-savings-card h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.dag-savings-card>p {
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.dag-savings-amount {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.dag-savings-amount strong {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.dag-savings-amount span {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   17. TRANSACTION WORKSPACE
+   ========================================================= */
+
+.dag-workspace {
+    width: 100%;
+    max-width: 900px;
+    min-height: 70vh;
+    margin: 35px auto 70px;
+    padding: 0 20px;
+    animation: dag-workspace-enter 0.25s ease both;
+}
+
+.dag-workspace-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dag-workspace-heading h2 {
+    margin: 0 0 7px;
+    color: var(--navy);
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.dag-workspace-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.dag-workspace-heading .dag-eyebrow {
+    margin-bottom: 9px;
+}
+
+.dag-workspace-card {
+    margin-top: 25px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.dag-workspace-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.dag-workspace-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 21px;
+}
+
+.dag-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.dag-form-field label {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.dag-form-field input,
+.dag-form-field select,
+.dag-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    color: var(--text);
+    background: var(--background);
+    font-size: 12px;
+    font-weight: 600;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dag-form-field input,
+.dag-form-field select {
+    min-height: 45px;
+}
+
+.dag-form-field textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.dag-form-field input::placeholder,
+.dag-form-field textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.75;
+}
+
+.dag-form-field input:focus,
+.dag-form-field select:focus,
+.dag-form-field textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 13%, transparent);
+}
+
+.dag-form-field input:disabled,
+.dag-form-field select:disabled,
+.dag-form-field textarea:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.dag-form-field-full,
+.dag-form-field[data-field="note"] {
+    grid-column: 1 / -1;
+}
+
+.dag-form-field small {
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Savings explanation */
+
+.dag-contribution-explanation {
+    padding: 16px 18px;
+    border: 1px solid color-mix(in srgb, var(--blue) 25%, var(--border));
+    border-radius: 10px;
+    color: var(--text-muted);
+    background: color-mix(in srgb, var(--blue) 7%, var(--surface));
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.dag-contribution-explanation strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.dag-contribution-explanation p {
+    margin: 0;
+}
+
+/* Workspace actions */
+
+.dag-workspace-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.dag-workspace-actions .dag-button {
+    min-width: 125px;
+    min-height: 43px;
+}
+
+.dag-workspace-actions .dag-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes dag-workspace-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   18. EMPTY STATES & MODAL SUPPORT
+   ========================================================= */
+
+.dag-empty-state {
+    padding: 30px 20px;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Existing modal styles are injected by dag.js. */
+
+/* =========================================================
+   19. TABLET RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 950px) {
+    .dag-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dag-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dag-budget-grid,
+    .dag-event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dag-workspace {
+        max-width: 760px;
+    }
+}
+
+/* =========================================================
+   20. MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .dag-container {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .dag-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 15px;
+    }
+
+    .dag-header h1 {
+        font-size: 29px;
+    }
+
+    .dag-header-actions {
+        width: 100%;
+    }
+
+    .dag-header-actions .dag-button {
+        flex: 1;
+        padding: 11px 9px;
+        font-size: 10px;
+    }
+
+    .dag-nav {
+        margin-bottom: 27px;
+    }
+
+    .dag-nav-link {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .dag-section {
+        margin-bottom: 34px;
+    }
+
+    .dag-section-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .dag-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .dag-section-heading p {
+        max-width: 290px;
+        line-height: 1.5;
+    }
+
+    .dag-section-heading>.dag-button {
+        width: 100%;
+    }
+
+    .dag-period-selector {
+        font-size: 10px;
+    }
+
+    .dag-stats-grid {
+        gap: 10px;
+    }
+
+    .dag-stat-card {
+        padding: 14px;
+    }
+
+    .dag-stat-top {
+        margin-bottom: 13px;
+    }
+
+    .dag-stat-label {
+        font-size: 10px;
+    }
+
+    .dag-stat-value {
+        font-size: 19px;
+    }
+
+    .dag-stat-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+
+    .dag-stat-footer {
+        font-size: 9px;
+    }
+
+    .dag-card {
+        padding: 15px;
+    }
+
+    .dag-card-heading {
+        align-items: flex-start;
+    }
+
+    .dag-transaction {
+        gap: 9px;
+    }
+
+    .dag-transaction-icon {
+        width: 33px;
+        height: 33px;
+        font-size: 14px;
+    }
+
+    .dag-transaction-info strong {
+        font-size: 10px;
+    }
+
+    .dag-transaction-info span {
+        font-size: 9px;
+    }
+
+    .dag-transaction-amount {
+        font-size: 9px;
+    }
+
+    .dag-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .dag-search {
+        width: 100%;
+    }
+
+    .dag-filters {
+        width: 100%;
+    }
+
+    .dag-filters select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .dag-table-footer {
+        font-size: 9px;
+    }
+
+    .dag-account-grid,
+    .dag-budget-grid,
+    .dag-event-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dag-account-card {
+        padding: 17px;
+    }
+
+    .dag-account-balance {
+        font-size: 20px;
+    }
+
+    .dag-savings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dag-create-event {
+        min-height: 190px;
+    }
+
+    /* Transaction workspace on mobile */
+
+    .dag-workspace {
+        min-height: 80vh;
+        margin: 15px auto 35px;
+        padding: 0;
+    }
+
+    .dag-workspace-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        padding-bottom: 20px;
+    }
+
+    .dag-workspace-heading h2 {
+        font-size: 27px;
+    }
+
+    .dag-workspace-heading>button {
+        width: 100%;
+    }
+
+    .dag-workspace-card {
+        margin-top: 17px;
+        padding: 17px;
+        border-radius: 12px;
+    }
+
+    .dag-workspace-form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .dag-form-field-full,
+    .dag-form-field[data-field="note"] {
+        grid-column: auto;
+    }
+
+    .dag-workspace-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .dag-workspace-actions .dag-button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   21. SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .dag-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dag-stat-value {
+        font-size: 23px;
+    }
+
+    .dag-header-actions {
+        flex-direction: column;
+    }
+
+    .dag-header-actions .dag-button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   22. ACCESSIBILITY
+   ========================================================= */
+
+.dag-container :focus-visible,
+.dag-workspace :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dag-container *,
+    .dag-container *::before,
+    .dag-container *::after,
+    .dag-workspace *,
+    .dag-workspace *::before,
+    .dag-workspace *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

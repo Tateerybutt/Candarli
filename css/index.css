@@ -1,0 +1,690 @@
+/* ========================================
+   ÇANDARLI OS HOME
+======================================== */
+
+.home-main {
+    padding-top: 28px;
+}
+
+
+/* ========================================
+   HOME CONTAINER
+======================================== */
+
+.home-main .page-container {
+    width: min(94%, 1500px);
+    max-width: 1500px;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.os-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.os-header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.8px;
+}
+
+.os-subtitle {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.os-date {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   DAĞ OVERVIEW — FULL WIDTH BAR
+======================================== */
+
+.dag-overview-widget {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 22px 26px;
+    margin-bottom: 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.dag-overview-widget:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+/* ========================================
+   DAĞ OVERVIEW HEADER
+======================================== */
+
+.dag-overview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dag-overview-header .widget-label {
+    margin: 0;
+}
+
+.dag-overview-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.dag-overview-link:hover {
+    color: var(--text);
+    background: var(--background);
+    border-color: var(--text-muted);
+}
+
+
+/* ========================================
+   DAĞ OVERVIEW — HORIZONTAL METRICS
+======================================== */
+
+.dag-overview-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.dag-overview-table tbody {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.dag-overview-table tr {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 4px 20px;
+
+    border-right: 1px solid var(--border);
+}
+
+.dag-overview-table tr:first-child {
+    padding-left: 0;
+}
+
+.dag-overview-table tr:last-child {
+    padding-right: 0;
+    border-right: none;
+}
+
+.dag-overview-table th,
+.dag-overview-table td {
+    width: auto;
+    padding: 0;
+
+    text-align: left;
+    vertical-align: middle;
+}
+
+.dag-overview-table th {
+    color: var(--text-muted);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dag-overview-table td {
+    color: var(--text);
+
+    font-size: 21px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   DASHBOARD
+======================================== */
+
+.os-dashboard {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2.25fr) minmax(320px, 1fr);
+
+    gap: 24px;
+
+    align-items: start;
+}
+
+
+/* ========================================
+   LEFT MODULE AREA
+======================================== */
+
+.home-left {
+    min-width: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    align-content: start;
+}
+
+
+/* ========================================
+   RIGHT MODULE AREA
+======================================== */
+
+.home-right {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+}
+
+
+/* ========================================
+   GENERIC HOME WIDGET
+======================================== */
+
+.home-widget {
+    min-width: 0;
+    box-sizing: border-box;
+
+    text-decoration: none;
+    color: inherit;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.home-widget:hover {
+    transform: translateY(-2px);
+
+    border-color: var(--border);
+
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+/* ========================================
+   LATEST SCRIPT
+======================================== */
+
+.latest-note-widget {
+    min-height: 560px;
+
+    padding: 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    grid-column: 1 / -1;
+}
+
+
+/* ========================================
+   LATEST SCRIPT HEADER
+======================================== */
+
+.latest-note-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.widget-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: var(--text-muted);
+
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.latest-note-header h2 {
+    margin: 0;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    color: var(--text);
+
+    letter-spacing: -0.5px;
+}
+
+
+/* ========================================
+   LATEST SCRIPT CONTENT
+======================================== */
+
+.latest-note-content {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+
+    padding: 30px 0;
+}
+
+.latest-note-content p {
+    max-width: 850px;
+
+    margin: 0;
+
+    font-size: 18px;
+    line-height: 1.8;
+
+    color: var(--text-muted);
+}
+
+
+/* ========================================
+   LATEST SCRIPT FOOTER
+======================================== */
+
+.latest-note-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+.latest-note-open {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-weight: 600;
+
+    transition: gap 0.2s ease;
+}
+
+.latest-note-widget:hover .latest-note-open {
+    gap: 11px;
+}
+
+
+/* ========================================
+   FUTURE MODULE COMPATIBILITY
+======================================== */
+
+.home-left>.home-widget:not(.latest-note-widget) {
+    min-height: 260px;
+
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ========================================
+   HOME COAL
+======================================== */
+
+.home-main .journal-sidebar {
+    position: static;
+    width: 100%;
+}
+
+.home-main .journal-sidebar-card {
+    height: 560px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.home-main .journal-sidebar-card:hover {
+    transform: translateY(-2px);
+
+    border-color: var(--border);
+
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+/* ========================================
+   CALENDAR NAVIGATION
+======================================== */
+
+.home-main .calendar-nav {
+    cursor: pointer;
+}
+
+.home-main .calendar-nav:hover {
+    transform: none;
+}
+
+
+/* ========================================
+   MONTHLY COAL PROGRESS
+======================================== */
+
+.home-main .coal-month-progress {
+    margin-top: 20px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid var(--border);
+}
+
+.coal-month-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 9px;
+}
+
+#coal-progress-label {
+    color: var(--text-muted);
+
+    font-size: 15px;
+    font-weight: 400;
+}
+
+#coal-progress-value {
+    color: var(--navy);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.coal-progress-track {
+    width: 100%;
+    height: 10px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: var(--background);
+}
+
+.coal-progress-bar {
+    width: 0%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: var(--navy);
+
+    transition: width 0.3s ease;
+}
+
+
+/* ========================================
+   STREAK
+======================================== */
+
+.home-main .journal-sidebar-value {
+    margin-top: auto;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .home-main .page-container {
+        width: 92%;
+    }
+
+    .os-dashboard {
+        grid-template-columns:
+            minmax(0, 2fr) minmax(280px, 1fr);
+    }
+
+}
+
+
+/* ========================================
+   SMALL TABLET
+======================================== */
+
+@media (max-width: 850px) {
+
+    .home-left {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+    .os-dashboard {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .home-left {
+        grid-template-columns: 1fr;
+    }
+
+    .home-right {
+        height: auto;
+    }
+
+    .dag-overview-widget {
+        padding: 20px;
+    }
+
+    .dag-overview-table tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 20px;
+    }
+
+    .dag-overview-table tr {
+        padding: 4px 12px;
+    }
+
+    .dag-overview-table tr:nth-child(odd) {
+        padding-left: 0;
+    }
+
+    .dag-overview-table tr:nth-child(even) {
+        padding-right: 0;
+        border-right: none;
+    }
+
+    .dag-overview-table tr:nth-child(n+3) {
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+    }
+
+    .dag-overview-table td {
+        font-size: 18px;
+    }
+
+    .latest-note-widget {
+        min-height: 400px;
+        grid-column: auto;
+    }
+
+    .home-main .journal-sidebar {
+        height: auto;
+    }
+
+    .home-main .journal-sidebar-card {
+        height: auto;
+    }
+
+    .home-main .journal-sidebar-value {
+        margin-top: 0;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .home-main {
+        padding-top: 20px;
+    }
+
+    .home-main .page-container {
+        width: 92%;
+    }
+
+    .os-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .os-header h1 {
+        font-size: 28px;
+    }
+
+    .os-subtitle {
+        font-size: 14px;
+    }
+
+    .os-date {
+        font-size: 13px;
+    }
+
+    .latest-note-widget {
+        min-height: 360px;
+        padding: 20px;
+    }
+
+    .latest-note-header h2 {
+        font-size: 22px;
+    }
+
+    .latest-note-content {
+        padding: 25px 0;
+    }
+
+    .latest-note-content p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .latest-note-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .home-main .journal-sidebar-card {
+        padding: 20px;
+    }
+
+}

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Çandarli — Dağ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/dag.css">
+</head>
+
+<body data-page="dag">
+
+    <div id="navbar"></div>
+
+    <main class="main">
+        <div class="page-container dag-container">
+
+            <!-- DASHBOARD HEADER -->
+            <header class="dag-header">
+                <div>
+                    <div class="dag-eyebrow">ÇANDARLI FINANCE</div>
+                    <h1>Dağ <span class="dag-title-dot">.</span></h1>
+                    <p>Your money, organised. Your decisions, clearer.</p>
+                </div>
+
+                <div class="dag-header-actions">
+                    <button class="dag-button dag-button-secondary" type="button" data-export>
+                        <span class="button-icon">↗</span>
+                        Export
+                    </button>
+
+                    <button class="dag-button dag-button-primary" type="button" data-add-transaction>
+                        <span class="button-icon">＋</span>
+                        Add transaction
+                    </button>
+                </div>
+            </header>
+
+            <!-- DASHBOARD NAVIGATION -->
+            <nav class="dag-nav" aria-label="Dağ sections">
+                <a href="#overview" class="dag-nav-link active">Overview</a>
+                <a href="#transactions" class="dag-nav-link">Transactions</a>
+                <a href="#accounts" class="dag-nav-link">Accounts</a>
+                <a href="#budgets" class="dag-nav-link">Budgets</a>
+                <a href="#events" class="dag-nav-link">Events</a>
+                <a href="#savings" class="dag-nav-link">Savings</a>
+            </nav>
+
+            <!-- TRANSACTION WORKSPACE -->
+            <section id="transaction-workspace" class="dag-workspace" hidden aria-labelledby="workspace-title">
+
+                <div class="dag-workspace-heading">
+                    <div>
+                        <div class="dag-eyebrow">FINANCIAL ACTIVITY</div>
+                        <h2 id="workspace-title">Add transaction</h2>
+                        <p id="workspace-description">
+                            Record your income, expenses or savings.
+                        </p>
+                    </div>
+
+                    <button type="button" class="dag-button dag-button-secondary" data-close-workspace>
+                        <span aria-hidden="true">←</span>
+                        Back to Dağ
+                    </button>
+                </div>
+
+                <div class="dag-workspace-card">
+
+                    <!-- TRANSACTION FORM -->
+                    <form id="transaction-form" class="dag-workspace-form">
+
+                        <input type="hidden" name="recordId" value="">
+                        <input type="hidden" name="mode" value="transaction">
+
+                        <div class="dag-workspace-form-grid">
+
+                            <!-- TRANSACTION TYPE -->
+                            <div class="dag-form-field" data-field="type">
+                                <label for="transaction-type">Transaction type</label>
+
+                                <select id="transaction-type" name="type" required>
+                                    <option value="expense">Expense</option>
+                                    <option value="income">Income</option>
+                                    <option value="savings">Savings</option>
+                                </select>
+                            </div>
+
+                            <!-- DESCRIPTION -->
+                            <div class="dag-form-field" data-field="title">
+                                <label for="transaction-title">Description</label>
+
+                                <input id="transaction-title" name="title" type="text" maxlength="120"
+                                    placeholder="e.g. Groceries, Salary or Monthly savings" autocomplete="off" required>
+                            </div>
+
+                            <!-- AMOUNT -->
+                            <div class="dag-form-field" data-field="amount">
+                                <label for="transaction-amount">Amount (Rs.)</label>
+
+                                <input id="transaction-amount" name="amount" type="number" min="0.01" step="0.01"
+                                    inputmode="decimal" placeholder="0.00" required>
+                            </div>
+
+                            <!-- CATEGORY -->
+                            <div class="dag-form-field" data-field="category">
+                                <label for="transaction-category">Category</label>
+
+                                <select id="transaction-category" name="category" required>
+                                    <option value="Food & dining">Food &amp; dining</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="Bills">Bills</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Health">Health</option>
+                                    <option value="Travel">Travel</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <!-- DATE -->
+                            <div class="dag-form-field" data-field="date">
+                                <label for="transaction-date">Date</label>
+
+                                <input id="transaction-date" name="date" type="date" required>
+                            </div>
+
+                            <!-- ACCOUNT -->
+                            <div class="dag-form-field" data-field="accountId">
+                                <label for="transaction-account">Account</label>
+
+                                <select id="transaction-account" name="accountId" required>
+                                    <option value="">Select an account</option>
+                                </select>
+
+                                <small class="dag-field-hint" id="account-balance-hint" aria-live="polite"></small>
+                            </div>
+
+                            <!-- EVENT -->
+                            <div class="dag-form-field" data-field="eventId">
+                                <label for="transaction-event">Event (optional)</label>
+
+                                <select id="transaction-event" name="eventId">
+                                    <option value="">No event</option>
+                                </select>
+                            </div>
+
+                            <!-- SAVINGS GOAL (OPTIONAL) -->
+                            <div class="dag-form-field" data-field="goalId" hidden>
+                                <label for="contribution-goal">Savings goal (optional)</label>
+
+                                <select id="contribution-goal" name="goalId">
+                                    <option value="">No specific goal</option>
+                                </select>
+
+                                <small class="dag-field-hint">
+                                    You can record savings without linking them to a goal.
+                                </small>
+                            </div>
+
+                            <!-- NOTE -->
+                            <div class="dag-form-field" data-field="note">
+                                <label for="transaction-note">Note (optional)</label>
+
+                                <textarea id="transaction-note" name="note" rows="3" maxlength="1000"
+                                    placeholder="Add any details you'd like to remember."></textarea>
+                            </div>
+
+                        </div>
+
+                        <!-- SAVINGS EXPLANATION -->
+                        <div class="dag-contribution-explanation" id="contribution-explanation" hidden>
+
+                            <strong>How savings work</strong>
+
+                            <p>
+                                Money recorded as savings is allocated from your selected
+                                account. It is not counted as an expense. If you select
+                                a savings goal, its progress will increase accordingly.
+                            </p>
+                        </div>
+
+                        <!-- FORM ACTIONS -->
+                        <div class="dag-workspace-actions">
+
+                            <button type="button" class="dag-button dag-button-secondary" data-close-workspace>
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="dag-button dag-button-primary" id="workspace-submit">
+                                Save transaction
+                            </button>
+
+                        </div>
+
+                    </form>
+                </div>
+            </section>
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="dag-section">
+
+                <div class="dag-section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Here's what's happening with your money.</p>
+                    </div>
+
+                    <input type="month" class="dag-period-selector" id="period-selector"
+                        aria-label="Select overview month">
+                </div>
+
+                <!-- FINANCIAL STATS -->
+                <div class="dag-stats-grid">
+
+                    <article class="dag-stat-card">
+                        <div class="dag-stat-top">
+                            <span class="dag-stat-label">Total balance</span>
+                            <span class="dag-stat-icon blue">◈</span>
+                        </div>
+
+                        <div class="dag-stat-value" id="stat-balance">Rs. 0</div>
+
+                        <div class="dag-stat-footer">
+                            <span class="dag-stat-neutral">Across all accounts</span>
+                        </div>
+                    </article>
+
+                    <article class="dag-stat-card">
+                        <div class="dag-stat-top">
+                            <span class="dag-stat-label">Income</span>
+                            <span class="dag-stat-icon green">↙</span>
+                        </div>
+
+                        <div class="dag-stat-value" id="stat-income">Rs. 0</div>
+
+                        <div class="dag-stat-footer">
+                            <span class="dag-stat-neutral">Selected month</span>
+                        </div>
+                    </article>
+
+                    <article class="dag-stat-card">
+                        <div class="dag-stat-top">
+                            <span class="dag-stat-label">Expenses</span>
+                            <span class="dag-stat-icon red">↗</span>
+                        </div>
+
+                        <div class="dag-stat-value" id="stat-expenses">Rs. 0</div>
+
+                        <div class="dag-stat-footer">
+                            <span class="dag-stat-neutral">Selected month</span>
+                        </div>
+                    </article>
+
+                    <article class="dag-stat-card">
+                        <div class="dag-stat-top">
+                            <span class="dag-stat-label">Net savings</span>
+                            <span class="dag-stat-icon purple">✧</span>
+                        </div>
+
+                        <div class="dag-stat-value" id="stat-savings">Rs. 0</div>
+
+                        <div class="dag-stat-footer">
+                            <span class="dag-stat-neutral">Income minus expenses</span>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- OVERVIEW CARDS -->
+                <div class="dag-overview-grid">
+
+                    <article class="dag-card dag-recent-card">
+                        <div class="dag-card-heading">
+                            <div>
+                                <h3>Recent transactions</h3>
+                                <p>Your latest financial activity</p>
+                            </div>
+
+                            <a href="#transactions" class="dag-text-link">
+                                View all →
+                            </a>
+                        </div>
+
+                        <div class="dag-transaction-list"></div>
+                    </article>
+
+                    <article class="dag-card dag-spending-card">
+                        <div class="dag-card-heading">
+                            <div>
+                                <h3>Spending breakdown</h3>
+                                <p>Where your money went</p>
+                            </div>
+
+                            <span class="dag-muted-label">Selected month</span>
+                        </div>
+
+                        <div class="dag-spending-total">
+                            <strong>Rs. 0</strong>
+                            <span>Total spent</span>
+                        </div>
+
+                        <div class="dag-spending-bar"></div>
+                        <div class="dag-category-list"></div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- TRANSACTIONS -->
+            <section id="transactions" class="dag-section">
+
+                <div class="dag-section-heading">
+                    <div>
+                        <h2>Transactions</h2>
+                        <p>Keep track of every rupee.</p>
+                    </div>
+
+                    <button class="dag-button dag-button-primary" type="button" data-add-transaction>
+                        ＋ Add transaction
+                    </button>
+                </div>
+
+                <div class="dag-card">
+
+                    <!-- SEARCH AND FILTERS -->
+                    <div class="dag-toolbar">
+
+                        <div class="dag-search">
+                            <span aria-hidden="true">⌕</span>
+
+                            <input type="search" placeholder="Search transactions..." aria-label="Search transactions">
+                        </div>
+
+                        <div class="dag-filters">
+
+                            <select aria-label="Filter by transaction type">
+                                <option value="All types">All types</option>
+                                <option value="Income">Income</option>
+                                <option value="Expense">Expense</option>
+                                <option value="Savings">Savings</option>
+                            </select>
+
+                            <select aria-label="Filter by category">
+                                <option value="All categories">All categories</option>
+                                <option value="Food & dining">Food &amp; dining</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Education">Education</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Health">Health</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                        </div>
+                    </div>
+
+                    <!-- TRANSACTION TABLE -->
+                    <div class="dag-table-wrapper">
+
+                        <table class="dag-table">
+                            <thead>
+                                <tr>
+                                    <th>TRANSACTION</th>
+                                    <th>DATE</th>
+                                    <th>ACCOUNT</th>
+                                    <th>EVENT</th>
+                                    <th>AMOUNT</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody></tbody>
+                        </table>
+
+                    </div>
+
+                    <div class="dag-table-footer">
+                        <span>Showing 0 transactions</span>
+                        <div class="dag-pagination"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ACCOUNTS -->
+            <section id="accounts" class="dag-section">
+
+                <div class="dag-section-heading">
+                    <div>
+                        <h2>Accounts</h2>
+                        <p>Track your balances and available money.</p>
+                    </div>
+
+                    <button class="dag-button dag-button-primary" type="button" data-add-account>
+                        ＋ Add account
+                    </button>
+                </div>
+
+                <div class="dag-account-grid"></div>
+
+            </section>
+
+            <!-- BUDGETS -->
+            <section id="budgets" class="dag-section">
+
+                <div class="dag-section-heading">
+                    <div>
+                        <h2>Budgets</h2>
+                        <p>Set limits and stay in control.</p>
+                    </div>
+
+                    <button class="dag-button dag-button-primary" type="button" data-add-budget>
+                        ＋ Create budget
+                    </button>
+                </div>
+
+                <div class="dag-budget-grid"></div>
+
+            </section>
+
+            <!-- EVENTS -->
+            <section id="events" class="dag-section">
+
+                <div class="dag-section-heading">
+                    <div>
+                        <h2>Events</h2>
+                        <p>Keep special expenses together.</p>
+                    </div>
+
+                    <button class="dag-button dag-button-primary" type="button" data-add-event>
+                        ＋ Create event
+                    </button>
+                </div>
+
+                <div class="dag-event-grid"></div>
+
+            </section>
+
+            <!-- SAVINGS -->
+            <section id="savings" class="dag-section">
+
+                <div class="dag-section-heading">
+                    <div>
+                        <h2>Savings goals</h2>
+                        <p>Small steps towards bigger goals.</p>
+                    </div>
+
+                    <button class="dag-button dag-button-primary" type="button" data-add-goal>
+                        ＋ New goal
+                    </button>
+                </div>
+
+                <div class="dag-savings-grid"></div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <!-- APPLICATION SCRIPTS -->
+    <script src="js/component.js" type="module"></script>
+    <script src="js/dag.js" type="module"></script>
+
+</body>
+
+</html>
