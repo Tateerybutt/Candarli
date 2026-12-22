@@ -20,6 +20,7 @@ import {
 
 const JOURNAL_MODULE = "journals";
 const SCRIPT_MODULE = "scripts";
+const COAL_MODULE = "coal";
 
 const DAG_MODULES = Object.freeze({
     transactions: "dag-transactions",
@@ -87,6 +88,12 @@ const furnaceEntryPreview =
 
 const furnaceEntryDate =
     document.querySelector("#furnace-entry-date");
+
+
+// Coal Overall Streak
+
+const coalStreakElement =
+    document.querySelector("#home-coal-streak");
 
 
 // Dağ
@@ -302,6 +309,288 @@ function updateDate() {
 
 
 /* ========================================
+   COAL DATE HELPERS
+======================================== */
+
+function getCoalDateKey(date = new Date()) {
+    const year = date.getFullYear();
+
+    const month = String(
+        date.getMonth() + 1
+    ).padStart(2, "0");
+
+    const day = String(
+        date.getDate()
+    ).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+function getCoalJournalDates(journals) {
+    const dates = new Set();
+
+    if (!Array.isArray(journals)) {
+        return dates;
+    }
+
+    journals.forEach(entry => {
+        const timestamp =
+            entry.createdAt || entry.updatedAt;
+
+        const date = normalizeDate(timestamp);
+
+        if (!date) return;
+
+        dates.add(getCoalDateKey(date));
+    });
+
+    return dates;
+}
+
+
+/* ========================================
+   COAL PILLAR COMPLETION
+======================================== */
+
+function isCoalSalahComplete(record) {
+    if (!record?.salah) return false;
+
+    const prayers = [
+        "fajr",
+        "dhuhr",
+        "asr",
+        "maghrib",
+        "isha"
+    ];
+
+    return prayers.every(prayer =>
+        record.salah?.[prayer]?.offered === true
+    );
+}
+
+
+function isCoalPillarComplete(
+    pillar,
+    record,
+    journalDates,
+    dateKey
+) {
+    switch (pillar) {
+
+        case "salah":
+            return isCoalSalahComplete(record);
+
+        case "journal":
+            return journalDates.has(dateKey);
+
+        case "reading":
+            return record?.reading?.done === true;
+
+        case "turkish":
+            return record?.turkish?.done === true;
+
+        case "chess":
+            return record?.chess?.done === true;
+
+        default:
+            return false;
+    }
+}
+
+
+/* ========================================
+   GET COAL COMPLETED DATES
+======================================== */
+
+function getCoalOverallCompletedDates(
+    records,
+    journals
+) {
+    const completedDates = new Set();
+
+    if (!Array.isArray(records)) {
+        return completedDates;
+    }
+
+    const journalDates =
+        getCoalJournalDates(journals);
+
+    const dailyRecords = new Map();
+
+    records.forEach(record => {
+        if (!record || record.id === "settings") {
+            return;
+        }
+
+        const dateKey =
+            typeof record.id === "string" &&
+                /^\d{4}-\d{2}-\d{2}$/.test(record.id)
+                ? record.id
+                : typeof record.date === "string" &&
+                    /^\d{4}-\d{2}-\d{2}$/.test(record.date)
+                    ? record.date
+                    : null;
+
+        if (dateKey) {
+            dailyRecords.set(dateKey, record);
+        }
+    });
+
+    const allDates = new Set([
+        ...dailyRecords.keys(),
+        ...journalDates
+    ]);
+
+    const corePillars = [
+        "salah",
+        "journal",
+        "reading",
+        "turkish",
+        "chess"
+    ];
+
+    allDates.forEach(dateKey => {
+        const record =
+            dailyRecords.get(dateKey);
+
+        const isComplete = corePillars.every(pillar =>
+            isCoalPillarComplete(
+                pillar,
+                record,
+                journalDates,
+                dateKey
+            )
+        );
+
+        if (isComplete) {
+            completedDates.add(dateKey);
+        }
+    });
+
+    return completedDates;
+}
+
+
+/* ========================================
+   CALCULATE OVERALL COAL STREAK
+======================================== */
+
+function calculateCoalOverallStreak(
+    completedDates,
+    resetDate = null
+) {
+    if (!(completedDates instanceof Set)) {
+        return 0;
+    }
+
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    const todayKey = getCoalDateKey(today);
+
+    // A streak can continue from today,
+    // or from yesterday if today is not complete.
+
+    if (!completedDates.has(todayKey)) {
+        today.setDate(today.getDate() - 1);
+    }
+
+    let streak = 0;
+
+    while (true) {
+        const dateKey = getCoalDateKey(today);
+
+        // Do not count dates on or before reset date.
+        if (resetDate && dateKey <= resetDate) {
+            break;
+        }
+
+        if (!completedDates.has(dateKey)) {
+            break;
+        }
+
+        streak++;
+
+        today.setDate(today.getDate() - 1);
+    }
+
+    return streak;
+}
+
+
+/* ========================================
+   LOAD COAL OVERALL STREAK
+======================================== */
+
+async function loadCoalOverallStreak() {
+    if (!coalStreakElement) return;
+
+    try {
+        const user = currentUser;
+
+        if (!user) {
+            coalStreakElement.textContent = "—";
+            return;
+        }
+
+        const [coalRecords, journals] = await Promise.all([
+            loadModuleRecords(COAL_MODULE),
+            loadModuleRecords(JOURNAL_MODULE)
+        ]);
+
+        // Prevent stale data from another account
+        // being rendered after an account change.
+
+        if (currentUser?.uid !== user.uid) {
+            return;
+        }
+
+        const safeCoalRecords =
+            Array.isArray(coalRecords)
+                ? coalRecords
+                : [];
+
+        const safeJournals =
+            Array.isArray(journals)
+                ? journals
+                : [];
+
+        const settings = safeCoalRecords.find(
+            record => record?.id === "settings"
+        );
+
+        const resetDate =
+            typeof settings?.overallResetDate === "string"
+                ? settings.overallResetDate
+                : null;
+
+        const completedDates =
+            getCoalOverallCompletedDates(
+                safeCoalRecords,
+                safeJournals
+            );
+
+        const streak =
+            calculateCoalOverallStreak(
+                completedDates,
+                resetDate
+            );
+
+        coalStreakElement.textContent =
+            String(streak);
+
+    } catch (error) {
+        console.error(
+            "Failed to load Coal overall streak:",
+            error
+        );
+    }
+}
+
+
+/* ========================================
    USER GREETING
 ======================================== */
 
@@ -434,7 +723,6 @@ async function loadLatestScript() {
 
         const scripts = await loadModuleRecords(SCRIPT_MODULE);
 
-        // Prevent outdated requests updating another session.
         if (currentUser?.uid !== user.uid) return;
 
         const latestScript = getLatestRecord(scripts);
@@ -503,7 +791,6 @@ async function loadLatestJournalEntry() {
 
         const journals = await loadModuleRecords(JOURNAL_MODULE);
 
-        // Prevent outdated requests updating another session.
         if (currentUser?.uid !== user.uid) return;
 
         const latestEntry = getLatestRecord(journals);
@@ -805,7 +1092,8 @@ async function refreshHomeData() {
         await Promise.all([
             loadLatestScript(),
             loadLatestJournalEntry(),
-            loadDagOverview()
+            loadDagOverview(),
+            loadCoalOverallStreak()
         ]);
 
     } catch (error) {
@@ -929,6 +1217,10 @@ onAuthStateChanged(auth, async user => {
             furnaceEntryDate.textContent = "";
         }
 
+        if (coalStreakElement) {
+            coalStreakElement.textContent = "—";
+        }
+
         dagTransactions = [];
         dagAccounts = [];
 
@@ -949,6 +1241,7 @@ onAuthStateChanged(auth, async user => {
 
 window.addEventListener("journal-updated", () => {
     loadLatestJournalEntry();
+    loadCoalOverallStreak();
 });
 
 
@@ -978,8 +1271,7 @@ window.addEventListener(
 ======================================== */
 
 window.addEventListener("coal-updated", () => {
-    // Furnace home widget only displays the latest journal entry.
-    // No Coal statistics are calculated here.
+    loadCoalOverallStreak();
 });
 
 
