@@ -1,10 +1,8 @@
 import {
-    initializeDatabase,
     getModuleRecords,
     saveModuleRecord,
     deleteModuleRecord,
-    loadModuleRecords,
-    syncPendingChanges
+    loadModuleRecords
 } from "./db.js";
 
 import { auth } from "./firebase.js";
@@ -221,20 +219,6 @@ function getValidDate(value) {
 
 /* =====================================================
    FINANCIAL CALCULATIONS
-
-   Account balance:
-   Opening balance + income - expenses
-
-   Available balance:
-   Account balance - savings contributions
-
-   Goal savings:
-   Base savings + contributions
-
-   Total wealth:
-   Sum of account balances ONLY.
-
-   Contributions are allocations, NOT expenses.
 ===================================================== */
 
 function getAccountTransactions(accountId) {
@@ -385,13 +369,11 @@ function getBudgetSpending(budget) {
 
 
 /* =====================================================
-   DATABASE
+   DATABASE (FIRESTORE)
 ===================================================== */
 
 function loadAllData(cloud = false) {
     const task = databaseQueue.then(async () => {
-        await initializeDatabase();
-
         const loader = cloud
             ? loadModuleRecords
             : getModuleRecords;
@@ -547,11 +529,6 @@ function setFieldRequired(fieldName, required) {
     }
 }
 
-/*
- * This is the single source of truth for workspace mode.
- * It handles visibility, disabled controls, validation,
- * labels, tabs and the hidden mode input.
- */
 function applyWorkspaceMode() {
     if (!transactionForm) return;
 
@@ -561,12 +538,10 @@ function applyWorkspaceMode() {
 
     const modeInput = transactionForm.elements.namedItem("mode");
 
-    // Keep the internal form mode consistent.
     if (modeInput) {
         modeInput.value = "transaction";
     }
 
-    // Show or hide fields according to the selected type.
     $$("[data-field]", transactionForm).forEach(field => {
         const name = field.dataset.field;
 
@@ -583,7 +558,6 @@ function applyWorkspaceMode() {
         }
     });
 
-    // Update validation requirements.
     setFieldRequired("type", true);
     setFieldRequired("title", !isSavings);
     setFieldRequired("category", !isSavings);
@@ -609,13 +583,6 @@ function applyWorkspaceMode() {
     }
 
     updateAccountHint();
-}
-
-function setWorkspaceMode(mode) {
-    // A record cannot be switched into another module while editing.
-    if (workspaceEditing) return;
-
-    applyWorkspaceMode(mode);
 }
 
 function populateWorkspaceSelects() {
@@ -847,9 +814,6 @@ function setupWorkspace() {
     });
 
     transactionForm.elements.type.addEventListener("change", event => {
-        // Don't allow changing the record's type while editing.
-        // Converting between transaction and contribution records
-        // requires a separate data migration.
         if (workspaceEditing) {
             event.target.value = workspaceEditingType;
             return;
@@ -857,7 +821,6 @@ function setupWorkspace() {
 
         applyWorkspaceMode();
     });
-
 
     $("#transaction-account")?.addEventListener(
         "change",
@@ -987,7 +950,6 @@ async function saveContribution(values, amount) {
         item => item.id === values.recordId
     );
 
-    // Exclude the contribution being edited from the available balance.
     const available = getAvailableBalance(
         account,
         existing?.id || null
@@ -2621,7 +2583,6 @@ function setupAuthentication() {
 
 window.addEventListener("online", async () => {
     try {
-        await syncPendingChanges();
         await loadAllData(true);
 
         notify("Connection restored. Data synced.");
@@ -2633,7 +2594,7 @@ window.addEventListener("online", async () => {
 });
 
 window.addEventListener("offline", () => {
-    notify("You're offline. Changes will be saved locally.");
+    notify("You're offline. Firestore changes require a connection.");
 });
 
 
@@ -2691,7 +2652,6 @@ async function initializeDag() {
     setupActions();
 
     try {
-        await initializeDatabase();
         await loadAllData(false);
 
         setupAuthentication();

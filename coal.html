@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Çandarli — Coal</title>
+    <link rel="icon" href="assets/favicon/favicon.ico" type="image/x-icon">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/coal.css">
+</head>
+
+<body data-page="coal">
+
+    <div id="navbar"></div>
+
+    <main class="main">
+        <div class="page-container coal-page">
+
+            <div id="coal-overview-view" class="coal-view">
+
+                <header class="coal-header">
+                    <div class="coal-heading">
+                        <div class="coal-brand">
+                            <img src="assets/icons/coal.png" alt="" class="coal-brand-icon">
+                            <span>ÇANDARLI / DISCIPLINE</span>
+                        </div>
+
+                        <h1>Coal</h1>
+                        <p>Small actions. Every day. Keep the fire alive.</p>
+                    </div>
+
+                    <div class="coal-overall">
+                        <div class="overall-topline">
+                            <span class="overall-label">Overall streak</span>
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+
+                        <div class="overall-number">
+                            <span id="overall-streak">0</span>
+                            <small>days</small>
+                        </div>
+
+                        <span id="overall-status" class="overall-status">
+                            Complete all five core pillars
+                        </span>
+                    </div>
+                </header>
+
+                <section class="coal-summary">
+                    <div class="summary-top">
+                        <div>
+                            <span class="summary-label">Today's progress</span>
+                            <p id="progress-message">Start with one small action.</p>
+                        </div>
+
+                        <div class="summary-actions">
+                            <strong id="completed-count">0 / 5</strong>
+                            <span id="check-all-streaks" class="quick-link" role="button" tabindex="0"
+                                aria-pressed="false">
+                                <i class="fa-solid fa-check-double"></i>
+                                Check all streaks
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </section>
+
+                <section class="coal-section-heading">
+                    <div>
+                        <span class="section-eyebrow">YOUR DAILY PRACTICE</span>
+                        <h2>The pillars</h2>
+                    </div>
+
+                    <span id="today-date" class="today-date"></span>
+                </section>
+
+                <section id="coal-grid" class="coal-grid">
+                    <div class="coal-loading">Loading your records...</div>
+                </section>
+
+                <section class="coal-reset-section">
+                    <div class="reset-copy">
+                        <span class="section-eyebrow">ACCOUNTABILITY</span>
+                        <h3>A fresh start?</h3>
+                        <p>
+                            Reset your Salah and overall streak. Your other streaks
+                            and historical records will remain untouched.
+                        </p>
+                    </div>
+
+                    <button id="open-reset" class="reset-button" type="button">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Reset streaks
+                    </button>
+
+                    <div id="reset-confirmation" class="reset-confirmation" hidden>
+                        <div class="reset-warning-icon">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                        </div>
+
+                        <div class="reset-confirmation-copy">
+                            <strong>You did it again? Shame on you!</strong>
+                            <p>
+                                This resets your Salah and overall streak.
+                                Your other streaks and history stay untouched.
+                            </p>
+                        </div>
+
+                        <div class="reset-actions">
+                            <button id="confirm-reset" class="reset-danger" type="button">
+                                Yeah, I did it.
+                            </button>
+
+                            <button id="cancel-reset" class="reset-cancel" type="button">
+                                No, just a wrong tap.
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <section id="coal-detail-view" class="coal-view coal-detail-view" hidden>
+                <div class="detail-topbar">
+                    <button id="back-to-pillars" class="detail-back" type="button">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        All pillars
+                    </button>
+
+                    <span id="detail-today-date" class="today-date"></span>
+                </div>
+
+                <div id="coal-detail-content"></div>
+            </section>
+
+            <p id="coal-message" class="coal-message" aria-live="polite"></p>
+
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script type="module" src="js/component.js"></script>
+    <script type="module" src="js/coal.js"></script>
+
+</body>
+
+</html>

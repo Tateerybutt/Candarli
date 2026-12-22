@@ -7,6 +7,7 @@
 ======================================== */
 
 .journal-page {
+    width: 100%;
     padding-top: 10px;
 }
 
@@ -163,17 +164,36 @@
 }
 
 /* ========================================
-   ENTRIES
+   JOURNAL ENTRIES — FULL WIDTH
 ======================================== */
+
+.journal-layout {
+    display: block;
+    width: 100%;
+}
+
+.journal-entries-panel {
+    width: 100%;
+    min-width: 0;
+}
 
 .entries-section {
     width: 100%;
 }
 
 .entries-container {
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: 16px;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+}
+
+.entry-card {
+    width: 100%;
+    box-sizing: border-box;
 }
 
 /* ========================================
@@ -263,7 +283,11 @@
     color: var(--text);
     font-size: 14px;
     line-height: 1.7;
-    white-space: pre-wrap;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
     overflow-wrap: anywhere;
     word-break: break-word;
 }
@@ -328,7 +352,6 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    justify-self: start;
 }
 
 .back-button:hover {
@@ -368,103 +391,65 @@
 }
 
 .entry-content-input {
-
     width: 100%;
-
     min-height: 500px;
-
     margin-top: 0;
-
     padding: 18px 0;
-
     border: none;
-
     outline: none;
-
     background: transparent;
-
     color: var(--text);
-
     font-family: inherit;
-
     font-size: 17px;
-
     line-height: 1.8;
-
     overflow-wrap: anywhere;
-
     word-break: break-word;
-
 }
 
 .entry-content-input:empty::before {
-
     content: attr(data-placeholder);
-
     color: var(--text-muted);
-
     pointer-events: none;
-
 }
 
 .entry-content-input p {
-
     margin: 0 0 14px;
-
 }
 
 .entry-content-input h1,
 .entry-content-input h2,
 .entry-content-input h3 {
-
     color: var(--navy);
-
     line-height: 1.3;
-
 }
 
 .entry-content-input h1 {
-
     margin: 24px 0 14px;
-
     font-size: 30px;
-
 }
 
 .entry-content-input h2 {
-
     margin: 22px 0 12px;
-
     font-size: 25px;
-
 }
 
 .entry-content-input h3 {
-
     margin: 20px 0 10px;
-
     font-size: 21px;
-
 }
 
 .entry-content-input strong,
 .entry-content-input b {
-
     font-weight: 700;
-
 }
 
 .entry-content-input em,
 .entry-content-input i {
-
     font-style: italic;
-
 }
 
 .entry-content-input u {
-
     text-decoration: underline;
-
 }
 
 /* ========================================
@@ -533,77 +518,51 @@
 }
 
 .reader-body {
-
     color: var(--text);
-
     font-size: 17px;
-
     line-height: 1.8;
-
     overflow-wrap: anywhere;
-
     word-break: break-word;
-
 }
 
 .reader-body p {
-
     margin: 0 0 16px;
-
 }
 
 .reader-body h1,
 .reader-body h2,
 .reader-body h3 {
-
     color: var(--navy);
-
     line-height: 1.3;
-
 }
 
 .reader-body h1 {
-
     margin: 30px 0 16px;
-
     font-size: 30px;
-
 }
 
 .reader-body h2 {
-
     margin: 26px 0 14px;
-
     font-size: 25px;
-
 }
 
 .reader-body h3 {
-
     margin: 22px 0 12px;
-
     font-size: 21px;
-
 }
 
 .reader-body strong,
 .reader-body b {
-
     font-weight: 700;
-
 }
 
 .reader-body em,
 .reader-body i {
-
     font-style: italic;
-
 }
 
 .reader-body u {
-
     text-decoration: underline;
-
 }
 
 /* ========================================
@@ -636,264 +595,276 @@
 }
 
 /* ========================================
-   JOURNAL LAYOUT
+   COAL — REFINED LAYOUT
 ======================================== */
 
-.journal-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: 30px;
-    align-items: start;
+.coal-page {
+    width: calc(100% - 32px);
+    max-width: 1380px;
+    padding-top: 22px;
+    padding-bottom: 40px;
 }
 
-.journal-entries-panel {
+.coal-header {
+    margin-bottom: 18px;
+    padding: 12px 0 18px;
+}
+
+.coal-header::after {
+    width: 45%;
+}
+
+.coal-header h1 {
+    font-size: clamp(32px, 4vw, 44px);
+}
+
+.coal-summary {
+    padding: 15px 18px;
+    margin-bottom: 22px;
+}
+
+.coal-summary>div:first-child {
+    margin-bottom: 9px;
+}
+
+.progress-track {
+    height: 7px;
+    display: flex;
+}
+
+.progress-fill {
+    display: block;
+    flex: 0 0 0%;
     min-width: 0;
+    max-width: 100%;
 }
 
-.entries-container {
-    max-height: calc(100vh - 250px);
-    overflow-y: auto;
-    padding-right: 8px;
+.coal-section-heading {
+    margin-bottom: 12px;
 }
 
-.entries-container::-webkit-scrollbar {
-    width: 6px;
-}
-
-.entries-container::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.entries-container::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 10px;
-}
-
-.entries-container::-webkit-scrollbar-thumb:hover {
-    background: var(--text-muted);
+.coal-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
 }
 
 /* ========================================
-   JOURNAL SIDEBAR
+   COAL CARD WIDTHS
 ======================================== */
 
-.journal-sidebar {
-    position: sticky;
-    top: 30px;
-    width: 100%;
+.coal-card[data-pillar="journal"] {
+    grid-column: span 5;
 }
 
-.journal-sidebar-card {
-    padding: 24px;
-    background: var(--surface);
+.coal-card[data-pillar="salah"] {
+    grid-column: span 7;
+}
+
+.coal-card[data-pillar="reading"] {
+    grid-column: span 4;
+}
+
+.coal-card[data-pillar="turkish"] {
+    grid-column: span 4;
+}
+
+.coal-card[data-pillar="chess"] {
+    grid-column: span 4;
+}
+
+.coal-card[data-pillar="sunnah"] {
+    grid-column: span 12;
+}
+
+.coal-card {
+    padding: 15px 16px;
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.coal-card-top {
+    margin-bottom: 10px;
+}
+
+.pillar-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+.pillar-identity {
+    gap: 10px;
+}
+
+.pillar-identity h3 {
+    font-size: 15px;
+}
+
+.pillar-identity p {
+    font-size: 10px;
+}
+
+.pillar-streak strong {
+    font-size: 21px;
+}
+
+.pillar-body {
+    padding-top: 11px;
+}
+
+.today-checkin {
+    margin-bottom: 12px;
+}
+
+.checkin-title {
+    margin-bottom: 8px;
+}
+
+/* ========================================
+   SALAH — QUICK CHECK-IN
+======================================== */
+
+.prayer-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+}
+
+.prayer-row {
+    min-width: 0;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.prayer-row .check-row {
+    min-height: 30px;
+    font-weight: 600;
+}
+
+.prayer-method {
+    width: 105px;
+    max-width: 105px;
+    padding: 5px 7px;
+    border-radius: 7px;
+    font-size: 10px;
+}
+
+.prayer-method:disabled {
+    opacity: .35;
+}
+
+/* ========================================
+   SUNNAH — GROUPED BY PRAYER
+======================================== */
+
+.sunnah-groups {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.sunnah-group {
+    padding: 10px;
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: 0 2px 8px rgba(9, 20, 45, 0.06);
+    border-radius: 10px;
+    background: transparent;
 }
 
-.journal-sidebar-title {
-    color: var(--navy);
-    font-size: 17px;
-    font-weight: 700;
+.sunnah-group>strong {
+    margin-bottom: 8px;
+    font-size: 12px;
 }
 
-.coal-icon {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-    vertical-align: middle;
+.sunnah-part {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0;
 }
 
-.journal-sidebar-subtitle {
-    margin-top: 5px;
+.sunnah-part>span {
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 10px;
+}
+
+.sunnah-rakats {
+    display: flex;
+    gap: 4px;
+}
+
+.rakat-check {
+    width: 23px;
+    height: 23px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 6px;
+    background: var(--background);
+}
+
+.rakat-check input {
+    width: 11px;
+    height: 11px;
+    margin: 0;
+}
+
+.sunnah-hint {
+    margin: 10px 0 0;
+    font-size: 10px;
+}
+
+/* ========================================
+   ACTIVITY NOTES
+======================================== */
+
+.activity-note {
+    min-height: 42px;
+    max-height: 75px;
+    padding: 8px 9px;
+    font-size: 11px;
+}
+
+.journal-hint {
+    margin: 0;
     line-height: 1.5;
 }
 
 /* ========================================
-   COAL CALENDAR
+   STATUS AND RESPONSIVE
 ======================================== */
 
-.coal-calendar {
-    margin-top: 24px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-}
-
-.coal-calendar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-}
-
-#calendar-month {
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.calendar-nav {
-    width: 25px;
-    height: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.calendar-nav:hover {
-    background: var(--background);
-    color: var(--navy);
-}
-
-.calendar-nav:disabled {
-    opacity: 0.3;
-    cursor: default;
-}
-
-.calendar-weekdays,
-.coal-calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-}
-
-.calendar-weekdays {
-    margin-bottom: 6px;
-}
-
-.calendar-weekdays span {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 9px;
-    font-weight: 700;
-}
-
-.coal-calendar-grid {
-    row-gap: 7px;
-}
-
-.calendar-day {
-    position: relative;
-    min-width: 0;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.calendar-coal-icon {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    display: block;
-    cursor: pointer;
-}
-
-.calendar-day-number {
-    color: var(--text-muted);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.calendar-day.today .calendar-coal-icon {
-    filter: drop-shadow(0 0 0.5px var(--blue));
-}
-
-.calendar-day.today .calendar-day-number {
-    color: var(--navy);
-    font-weight: 700;
-}
-
-.calendar-tooltip {
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    padding: 5px 8px;
-    border-radius: 6px;
-    background: var(--navy);
-    color: var(--surface);
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    z-index: 10;
-}
-
-.calendar-tooltip::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-top: 4px solid var(--navy);
-}
-
-.calendar-day:hover .calendar-tooltip {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-}
-
-.calendar-day.empty {
-    visibility: hidden;
+.coal-message.error {
+    color: #dc2626;
 }
 
 /* ========================================
-   SMOLDER COUNTER
+   TABLET
 ======================================== */
 
-.coal-smolders {
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
+@media (max-width: 900px) {
+    .coal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-.smolder-icon {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    display: block;
-}
+    .coal-card[data-pillar] {
+        grid-column: span 1;
+    }
 
-.smolder-info {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-}
+    .coal-card[data-pillar="salah"],
+    .coal-card[data-pillar="sunnah"] {
+        grid-column: span 2;
+    }
 
-#smolder-value {
-    color: var(--navy);
-    font-size: 18px;
-    font-weight: 800;
-    line-height: 1;
-}
-
-#smolder-label {
-    color: var(--text-muted);
-    font-size: 18px;
-    font-weight: 600;
+    .sunnah-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* ========================================
-   JOURNAL MOBILE
+   MOBILE
 ======================================== */
 
 @media (max-width: 700px) {
@@ -955,18 +926,95 @@
         font-size: 16px;
     }
 
-    .journal-layout {
+    .reader-header {
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .coal-page {
+        width: calc(100% - 22px);
+        padding-top: 14px;
+        padding-bottom: 28px;
+    }
+
+    .coal-header {
+        align-items: flex-start;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .coal-header h1 {
+        font-size: 34px;
+    }
+
+    .coal-header p {
+        max-width: 210px;
+        font-size: 11px;
+    }
+
+    .coal-overall {
+        min-width: 112px;
+        width: auto;
+        padding: 11px;
+    }
+
+    .overall-number {
+        font-size: 27px;
+    }
+
+    .overall-number i {
+        font-size: 17px;
+    }
+
+    .overall-status {
+        font-size: 9px;
+    }
+
+    .coal-summary {
+        padding: 13px;
+        margin-bottom: 19px;
+    }
+
+    .coal-grid {
         grid-template-columns: 1fr;
-        gap: 25px;
+        gap: 10px;
     }
 
-    .entries-container {
-        max-height: none;
-        overflow-y: visible;
-        padding-right: 0;
+    .coal-card[data-pillar] {
+        grid-column: span 1;
     }
 
-    .journal-sidebar {
-        position: static;
+    .prayer-list {
+        grid-template-columns: 1fr;
+    }
+
+    .sunnah-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .coal-section-heading {
+        align-items: flex-start;
+    }
+
+    .today-date {
+        font-size: 10px;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 360px) {
+    .coal-header {
+        flex-direction: column;
+    }
+
+    .coal-overall {
+        width: 100%;
+    }
+
+    .sunnah-groups {
+        grid-template-columns: 1fr;
     }
 }

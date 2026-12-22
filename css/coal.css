@@ -1,0 +1,1070 @@
+/* ========================================
+   COAL — PAGE SHELL
+======================================== */
+
+.coal-page {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.coal-view {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    animation: coalViewEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.coal-view[hidden] {
+    display: none;
+}
+
+/* ========================================
+   HEADER & OVERALL STREAK
+======================================== */
+
+.coal-header {
+    display: grid;
+    grid-template-columns: 1.4fr minmax(250px, 0.85fr);
+    gap: 20px;
+    padding: 26px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px var(--shadow);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.coal-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.coal-brand-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+}
+
+.coal-heading h1 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+}
+
+.coal-heading p {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+.coal-overall {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 20px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.overall-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.overall-topline i {
+    color: var(--blue-dark);
+}
+
+[data-theme="dark"] .overall-topline i {
+    color: var(--blue);
+}
+
+.overall-number {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 8px 0 4px;
+    color: var(--navy);
+}
+
+#overall-streak {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.overall-number small {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.overall-status {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* ========================================
+   SUMMARY PROGRESS
+======================================== */
+
+.coal-summary {
+    padding: 18px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 16px var(--shadow);
+}
+
+.summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.summary-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.summary-top p {
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.summary-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#completed-count {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+    white-space: nowrap;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ========================================
+   SECTION HEADING
+======================================== */
+
+.coal-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.section-eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+.coal-section-heading h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.today-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* ========================================
+   PILLARS GRID — 3 PER ROW
+======================================== */
+
+.coal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.coal-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 16px var(--shadow);
+    cursor: pointer;
+    animation: coalCardIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coal-card:nth-child(2) {
+    animation-delay: 0.04s;
+}
+
+.coal-card:nth-child(3) {
+    animation-delay: 0.08s;
+}
+
+.coal-card:nth-child(4) {
+    animation-delay: 0.12s;
+}
+
+.coal-card:nth-child(5) {
+    animation-delay: 0.16s;
+}
+
+.coal-card:nth-child(6) {
+    animation-delay: 0.2s;
+}
+
+.coal-card:hover,
+.coal-card:focus-visible {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 12px 28px var(--shadow-strong);
+    transform: translateY(-3px);
+}
+
+.coal-card:active {
+    transform: translateY(-1px) scale(0.992);
+}
+
+.coal-card.sunnah-pillar {
+    border-style: dashed;
+}
+
+.coal-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.pillar-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pillar-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--background);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    font-size: 15px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.coal-card:hover .pillar-icon {
+    transform: scale(1.06);
+    border-color: var(--blue);
+}
+
+.pillar-identity h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.pillar-identity p {
+    margin-top: 1px;
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pillar-streak {
+    text-align: right;
+    padding: 5px 9px;
+    border-radius: 9px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.pillar-streak strong {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.pillar-streak span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.pillar-complete {
+    border-color: var(--blue);
+    color: var(--blue-dark);
+}
+
+[data-theme="dark"] .pillar-complete {
+    color: var(--blue);
+}
+
+.pillar-incomplete {
+    color: var(--text-muted);
+}
+
+.pillar-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.pillar-open-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--blue-dark);
+    transition: transform 0.2s ease;
+}
+
+[data-theme="dark"] .pillar-open-hint {
+    color: var(--blue);
+}
+
+.coal-card:hover .pillar-open-hint i {
+    transform: translateX(3px);
+}
+
+.pillar-open-hint i {
+    transition: transform 0.2s ease;
+}
+
+/* ========================================
+   CALENDAR — FRAMELESS & CLEAN
+======================================== */
+
+.coal-calendar {
+    width: 100%;
+    padding: 4px 2px 2px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.coal-calendar.is-detail {
+    max-width: 420px;
+    padding: 8px 4px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 0 2px;
+}
+
+.calendar-month {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+}
+
+.calendar-nav {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    transition: color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.calendar-nav:hover:not(:disabled) {
+    color: var(--navy);
+    background: var(--background);
+    transform: scale(1.08);
+}
+
+.calendar-nav:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+}
+
+.calendar-weekdays,
+.coal-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px 2px;
+    text-align: center;
+    align-items: center;
+}
+
+.calendar-weekdays span {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding-bottom: 4px;
+}
+
+.calendar-day {
+    position: relative;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coal-calendar.is-detail .calendar-day {
+    height: 38px;
+}
+
+.calendar-day.fuel:hover {
+    transform: scale(1.18);
+}
+
+.calendar-day img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+}
+
+.coal-calendar.is-detail .calendar-day img {
+    width: 27px;
+    height: 27px;
+}
+
+.calendar-day.today img {
+    animation: emberPulse 2.4s ease-in-out infinite;
+}
+
+.calendar-future-number {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.coal-calendar.is-detail .calendar-future-number {
+    font-size: 12px;
+}
+
+.calendar-date,
+.calendar-tooltip {
+    display: none;
+}
+
+/* ========================================
+   DETAIL VIEW (IN-PAGE)
+======================================== */
+
+.detail-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.detail-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.18s ease;
+}
+
+.detail-back:hover {
+    border-color: var(--blue);
+    transform: translateX(-2px);
+}
+
+.detail-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.detail-stat {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--background);
+    border: 1px solid var(--border);
+}
+
+.detail-stat span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.detail-stat strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.detail-history {
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--background);
+    border: 1px solid var(--border);
+}
+
+.detail-history h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 13px;
+}
+
+/* ========================================
+   CHECK-INS, PRAYERS & SUNNAH
+======================================== */
+
+.today-checkin {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.checkin-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.checkin-title-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.checkin-state {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.checkin-state.done {
+    border-color: var(--blue);
+    color: var(--blue-dark);
+}
+
+[data-theme="dark"] .checkin-state.done {
+    color: var(--blue);
+}
+
+.quick-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--blue-dark);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+[data-theme="dark"] .quick-link {
+    color: var(--blue);
+}
+
+.quick-link:hover,
+.quick-link:focus-visible {
+    outline: none;
+    border-color: var(--blue);
+    color: var(--navy);
+    transform: translateY(-1px);
+}
+
+.quick-link.is-active {
+    color: var(--text-muted);
+}
+
+.prayer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.prayer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: border-color 0.18s ease;
+}
+
+.prayer-row:hover {
+    border-color: var(--blue);
+}
+
+.check-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.check-row input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--blue-dark);
+    cursor: pointer;
+}
+
+[data-theme="dark"] .check-row input[type="checkbox"] {
+    accent-color: var(--blue);
+}
+
+.prayer-method {
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.prayer-method:disabled {
+    opacity: 0.45;
+}
+
+.sunnah-meta,
+.sunnah-hint,
+.journal-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.activity-note {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.activity-note:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--shadow);
+}
+
+.journal-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    text-decoration: none;
+}
+
+[data-theme="dark"] .journal-link {
+    color: var(--blue);
+}
+
+.journal-link:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   RESET SECTION & MESSAGE
+======================================== */
+
+.coal-reset-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 16px var(--shadow);
+}
+
+.reset-copy h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.reset-copy p {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-muted);
+    max-width: 560px;
+}
+
+.reset-button,
+.reset-danger,
+.reset-cancel {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.reset-button {
+    background: var(--background);
+    border: 1px solid var(--border);
+    color: var(--navy);
+}
+
+.reset-button:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.reset-confirmation {
+    flex: 1 1 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 18px;
+    background: var(--background);
+    border: 1px solid var(--danger);
+    border-radius: 12px;
+    animation: coalViewEnter 0.2s ease both;
+}
+
+.reset-confirmation[hidden] {
+    display: none;
+}
+
+.reset-warning-icon {
+    font-size: 20px;
+    color: var(--danger);
+}
+
+.reset-confirmation-copy {
+    flex: 1 1 260px;
+}
+
+.reset-confirmation-copy strong {
+    font-size: 14px;
+    color: var(--navy);
+}
+
+.reset-confirmation-copy p {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.reset-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.reset-danger {
+    border: none;
+    background: var(--danger);
+    color: var(--surface);
+}
+
+.reset-cancel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+}
+
+.reset-cancel:hover {
+    color: var(--navy);
+}
+
+.coal-message {
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.coal-message.error {
+    color: var(--danger);
+}
+
+.coal-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* ========================================
+   KEYFRAMES & REDUCED MOTION
+======================================== */
+
+@keyframes coalViewEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes coalCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes emberPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .coal-view,
+    .coal-card,
+    .reset-confirmation,
+    .calendar-day.today img {
+        animation: none;
+    }
+
+    .coal-card,
+    .calendar-day,
+    .progress-fill,
+    .detail-back,
+    .quick-link {
+        transition: none;
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1060px) {
+    .coal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .coal-header,
+    .coal-grid,
+    .detail-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .coal-header,
+    .coal-card,
+    .coal-reset-section,
+    .detail-shell {
+        padding: 16px;
+    }
+
+    .coal-heading h1 {
+        font-size: 26px;
+    }
+}

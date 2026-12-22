@@ -24,7 +24,6 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/journal.css">
-
 </head>
 
 <body data-page="home">
@@ -35,111 +34,175 @@
 
         <div class="page-container">
 
-            <!-- ========================================
-                 HOME HEADER
-            ======================================== -->
+            <!-- HOME HEADER -->
 
             <section class="os-header">
 
                 <div>
-
-                    <h1 id="home-greeting">
-                        Welcome back.
-                    </h1>
+                    <h1 id="home-greeting">Welcome back.</h1>
 
                     <p class="os-subtitle">
                         Your personal space, all in one place.
                     </p>
-
                 </div>
 
                 <div class="os-date" id="os-date"></div>
 
             </section>
 
-            <!-- ==================================
-                                     DAĞ OVERVIEW
-                                ================================== -->
-            
-            <section class="home-widget dag-overview-widget" id="home-dag-overview">
-            
-                <div class="dag-overview-header">
-            
-                    <span class="widget-label">
-                        Dağ Overview
-                    </span>
-            
-                    <a href="dag.html" class="dag-overview-link" aria-label="Open Dağ">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
-            
-                </div>
-            
-                <table class="dag-overview-table">
-            
-                    <tbody>
-            
-                        <tr>
-                            <th scope="row">Total Balance</th>
-                            <td id="home-dag-balance">—</td>
-                        </tr>
-            
-                        <tr>
-                            <th scope="row">Income</th>
-                            <td id="home-dag-income">—</td>
-                        </tr>
-            
-                        <tr>
-                            <th scope="row">Expenses</th>
-                            <td id="home-dag-expenses">—</td>
-                        </tr>
-            
-                        <tr>
-                            <th scope="row">Savings</th>
-                            <td id="home-dag-savings">—</td>
-                        </tr>
-            
-                    </tbody>
-            
-                </table>
-            
+
+            <!-- TOP WIDGETS -->
+
+            <section class="home-top-widgets">
+
+                <!-- DAĞ OVERVIEW -->
+
+                <section class="home-widget dag-overview-widget" id="home-dag-overview">
+
+                    <div class="dag-overview-header">
+
+                        <span class="widget-label">Dağ Overview</span>
+
+                        <a href="dag.html" class="dag-overview-link" aria-label="Open Dağ">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                    </div>
+
+                    <table class="dag-overview-table">
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">Total Balance</th>
+                                <td id="home-dag-balance">—</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Income</th>
+                                <td id="home-dag-income">—</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Expenses</th>
+                                <td id="home-dag-expenses">—</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Savings</th>
+                                <td id="home-dag-savings">—</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </section>
+
+
+                <!-- COAL OVERALL STREAK -->
+
+                <a href="coal.html" class="home-widget coal-streak-widget" id="home-coal-streak">
+
+                    <div class="coal-streak-header">
+
+                        <span class="widget-label">Coal</span>
+
+                        <img src="assets/icons/coal.png" alt="" class="coal-streak-icon">
+
+                    </div>
+
+                    <div class="coal-streak-main">
+
+                        <div class="coal-streak-number">
+                            <span id="home-coal-streak">—</span>
+
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+
+                        <span class="coal-streak-label">
+                            Day streak
+                        </span>
+
+                    </div>
+
+                    <div class="coal-streak-footer">
+
+                        <span>Overall streak</span>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square widget-arrow"></i>
+
+                    </div>
+
+                </a>
+
             </section>
 
 
-
-            <!-- ========================================
-                 HOME DASHBOARD
-            ======================================== -->
+            <!-- HOME DASHBOARD -->
 
             <section class="os-dashboard">
 
 
-                <!-- ====================================
-                     LEFT MODULE AREA
-                ==================================== -->
+                <!-- SCRIPTS WIDGET -->
 
-                <div class="home-left">
+                <a href="codes.html" class="home-widget latest-note-widget" id="latest-note-widget">
+
+                    <div class="latest-note-header">
+
+                        <div>
+                            <span class="widget-label">Scripts</span>
+
+                            <h2 id="latest-note-title">
+                                Your latest script
+                            </h2>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-up-right-from-square widget-arrow"></i>
+
+                    </div>
+
+                    <div class="latest-note-content">
+
+                        <p id="latest-note-preview">
+                            Your latest script will appear here.
+                        </p>
+
+                    </div>
+
+                    <div class="latest-note-footer">
+
+                        <span id="latest-note-date">
+                            No scripts yet
+                        </span>
+
+                        <span class="latest-note-open">
+                            Open Scripts
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+
+                    </div>
+
+                </a>
 
 
-                    
-                    <!-- ==================================
-                         LATEST SCRIPT
-                    ================================== -->
+                <!-- FURNACE WIDGET -->
 
-                    <a href="codes.html" class="home-widget latest-note-widget" id="latest-note-widget">
+                <div class="journal-sidebar">
 
-                        <div class="latest-note-header">
+                    <div class="journal-sidebar-card" id="home-coal-card" role="link" tabindex="0"
+                        aria-label="Open Furnace">
+
+                        <div class="coal-card-header">
 
                             <div>
+                                <h2 class="journal-sidebar-title">
+                                    <img src="assets/icons/coal.png" alt="" class="coal-icon">
 
-                                <span class="widget-label">
-                                    Latest Script
-                                </span>
-
-                                <h2 id="latest-note-title">
-                                    Your latest script
+                                    Furnace
                                 </h2>
 
+                                <p class="journal-sidebar-subtitle">
+                                    Devam et.
+                                </p>
                             </div>
 
                             <i class="fa-solid fa-arrow-up-right-from-square widget-arrow"></i>
@@ -147,186 +210,43 @@
                         </div>
 
 
-                        <div class="latest-note-content">
+                        <!-- LATEST JOURNAL ENTRY -->
 
-                            <p id="latest-note-preview">
-                                Your latest script will appear here.
+                        <div class="furnace-latest-content">
+
+                            <span class="furnace-entry-label">
+                                Latest Entry
+                            </span>
+
+                            <h3 id="furnace-entry-title">
+                                Your latest entry
+                            </h3>
+
+                            <p id="furnace-entry-preview">
+                                Your latest journal entry will appear here.
                             </p>
 
                         </div>
 
 
-                        <div class="latest-note-footer">
+                        <!-- FOOTER -->
 
-                            <span id="latest-note-date">
-                                No scripts yet
+                        <div class="furnace-card-footer">
+
+                            <span id="furnace-entry-date">
+                                No entries yet
                             </span>
 
-                            <span class="latest-note-open">
-
-                                Open Scripts
-
+                            <span class="furnace-open">
+                                Open Furnace
                                 <i class="fa-solid fa-arrow-right"></i>
-
                             </span>
-
-                        </div>
-
-                    </a>
-
-
-                </div>
-
-
-                <!-- ====================================
-                     RIGHT MODULE AREA
-                ==================================== -->
-
-                <aside class="home-right">
-
-
-                    <!-- ==================================
-                         COAL
-                    ================================== -->
-
-                    <div class="journal-sidebar">
-
-                        <div class="journal-sidebar-card" id="home-coal-card">
-
-                            <h2 class="journal-sidebar-title">
-
-                                <img src="assets/icons/coal.png" alt="" class="coal-icon">
-
-                                Coal
-
-                            </h2>
-
-
-                            <p class="journal-sidebar-subtitle">
-                                Devam et.
-                            </p>
-
-
-                            <!-- ==========================
-                                 CALENDAR
-                            =========================== -->
-
-                            <div class="coal-calendar">
-
-                                <div class="coal-calendar-header">
-
-                                    <button id="calendar-prev" class="calendar-nav" type="button"
-                                        aria-label="Previous month">
-
-                                        <i class="fa-solid fa-chevron-left"></i>
-
-                                    </button>
-
-
-                                    <span id="calendar-month"></span>
-
-
-                                    <button id="calendar-next" class="calendar-nav" type="button"
-                                        aria-label="Next month">
-
-                                        <i class="fa-solid fa-chevron-right"></i>
-
-                                    </button>
-
-                                </div>
-
-
-                                <div class="calendar-weekdays">
-
-                                    <span>M</span>
-                                    <span>T</span>
-                                    <span>W</span>
-                                    <span>T</span>
-                                    <span>F</span>
-                                    <span>S</span>
-                                    <span>S</span>
-
-                                </div>
-
-
-                                <div id="coal-calendar-grid" class="coal-calendar-grid"></div>
-
-                            </div>
-
-
-                            <!-- ==========================
-                                 MONTHLY PROGRESS
-                            =========================== -->
-
-                            <div class="coal-month-progress">
-
-                                <div class="coal-month-progress-header">
-
-                                    <span id="coal-progress-label">
-                                        September progress
-                                    </span>
-
-                                    <span id="coal-progress-value">
-                                        0 / 30 days
-                                    </span>
-
-                                </div>
-
-
-                                <div class="coal-progress-track">
-
-                                    <div id="coal-progress-bar" class="coal-progress-bar"></div>
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- ==========================
-                                 STREAK
-                            =========================== -->
-
-                            <div class="journal-sidebar-value">
-
-                                <span id="streak-value">
-                                    0
-                                </span>
-
-                                <span id="streak-label">
-                                    days
-                                </span>
-
-                            </div>
-
-
-                            <!-- ==========================
-                                 SMOLDERS
-                            =========================== -->
-
-                            <div class="coal-smolders">
-
-                                <img src="assets/icons/coal-ember.png" alt="Smolders" class="smolder-icon">
-
-                                <div class="smolder-info">
-
-                                    <span id="smolder-value">
-                                        0
-                                    </span>
-
-                                    <span id="smolder-label">
-                                        Smolders
-                                    </span>
-
-                                </div>
-
-                            </div>
 
                         </div>
 
                     </div>
 
-
-                </aside>
+                </div>
 
             </section>
 
@@ -339,7 +259,6 @@
 
 
     <script type="module" src="./js/component.js"></script>
-
     <script type="module" src="./js/home.js"></script>
 
 </body>

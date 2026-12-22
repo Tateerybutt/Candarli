@@ -52,18 +52,32 @@
 
 
 /* ========================================
-   DAĞ OVERVIEW — FULL WIDTH BAR
+   TOP WIDGETS
+======================================== */
+
+.home-top-widgets {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 500px;
+    gap: 18px;
+    align-items: stretch;
+    margin-bottom: 24px;
+}
+
+
+/* ========================================
+   DAĞ OVERVIEW
 ======================================== */
 
 .dag-overview-widget {
     width: 100%;
+    min-width: 0;
     box-sizing: border-box;
-
     padding: 22px 26px;
-    margin-bottom: 24px;
+    margin: 0;
 
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 18px;
 
     background: var(--surface);
@@ -78,15 +92,8 @@
 
 .dag-overview-widget:hover {
     transform: translateY(-2px);
-
-    box-shadow:
-        0 12px 30px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
 }
-
-
-/* ========================================
-   DAĞ OVERVIEW HEADER
-======================================== */
 
 .dag-overview-header {
     display: flex;
@@ -106,14 +113,11 @@
 
     width: 34px;
     height: 34px;
-
     flex-shrink: 0;
 
     color: var(--text-muted);
-
     border: 1px solid var(--border);
     border-radius: 10px;
-
     text-decoration: none;
 
     transition:
@@ -130,7 +134,7 @@
 
 
 /* ========================================
-   DAĞ OVERVIEW — HORIZONTAL METRICS
+   DAĞ OVERVIEW TABLE
 ======================================== */
 
 .dag-overview-table {
@@ -150,11 +154,9 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-
     gap: 8px;
 
     padding: 4px 20px;
-
     border-right: 1px solid var(--border);
 }
 
@@ -171,27 +173,120 @@
 .dag-overview-table td {
     width: auto;
     padding: 0;
-
     text-align: left;
     vertical-align: middle;
 }
 
 .dag-overview-table th {
     color: var(--text-muted);
-
     font-size: 12px;
     font-weight: 600;
 }
 
 .dag-overview-table td {
     color: var(--text);
-
     font-size: 21px;
     font-weight: 700;
-
     font-variant-numeric: tabular-nums;
-
     overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   COAL STREAK WIDGET
+======================================== */
+
+.coal-streak-widget {
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+
+    text-decoration: none;
+    color: inherit;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.coal-streak-widget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.coal-streak-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.coal-streak-header .widget-label {
+    margin: 0;
+}
+
+.coal-streak-icon {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+}
+
+.coal-streak-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.coal-streak-number {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text);
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.coal-streak-number i {
+    color: #D97706;
+    font-size: 21px;
+}
+
+.coal-streak-label {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.coal-streak-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.coal-streak-footer .widget-arrow {
+    font-size: 12px;
 }
 
 
@@ -201,45 +296,10 @@
 
 .os-dashboard {
     display: grid;
-
-    grid-template-columns:
-        minmax(0, 2.25fr) minmax(320px, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 24px;
-
-    align-items: start;
-}
-
-
-/* ========================================
-   LEFT MODULE AREA
-======================================== */
-
-.home-left {
-    min-width: 0;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 24px;
-
-    align-content: start;
-}
-
-
-/* ========================================
-   RIGHT MODULE AREA
-======================================== */
-
-.home-right {
-    min-width: 0;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 24px;
+    align-items: stretch;
 }
 
 
@@ -255,7 +315,6 @@
     color: inherit;
 
     background: var(--surface);
-
     border: 1px solid var(--border);
     border-radius: 20px;
 
@@ -267,54 +326,62 @@
 
 .home-widget:hover {
     transform: translateY(-2px);
-
     border-color: var(--border);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
 
-    box-shadow:
-        0 12px 30px rgba(15, 23, 42, 0.08);
+.widget-label {
+    display: block;
+    margin-bottom: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.widget-arrow {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    font-size: 15px;
+    transition: transform 0.2s ease;
+}
+
+.home-widget:hover .widget-arrow,
+.journal-sidebar-card:hover .widget-arrow {
+    transform: translate(2px, -2px);
 }
 
 
 /* ========================================
-   LATEST SCRIPT
+   SHARED WIDGET DIMENSIONS
+======================================== */
+
+.latest-note-widget,
+.home-main .journal-sidebar-card {
+    min-height: 460px;
+    height: 100%;
+}
+
+
+/* ========================================
+   SCRIPTS WIDGET
 ======================================== */
 
 .latest-note-widget {
-    min-height: 560px;
-
     padding: 28px;
 
     display: flex;
     flex-direction: column;
-
-    grid-column: 1 / -1;
 }
-
-
-/* ========================================
-   LATEST SCRIPT HEADER
-======================================== */
 
 .latest-note-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-
     gap: 20px;
-}
-
-.widget-label {
-    display: block;
-
-    margin-bottom: 7px;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    color: var(--text-muted);
-
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
 }
 
 .latest-note-header h2 {
@@ -322,19 +389,15 @@
 
     font-size: 25px;
     font-weight: 700;
-
     color: var(--text);
-
     letter-spacing: -0.5px;
+
+    overflow-wrap: anywhere;
 }
-
-
-/* ========================================
-   LATEST SCRIPT CONTENT
-======================================== */
 
 .latest-note-content {
     flex: 1;
+    min-height: 0;
 
     display: flex;
     align-items: center;
@@ -344,43 +407,42 @@
 
 .latest-note-content p {
     max-width: 850px;
+    max-height: 210px;
+    overflow: hidden;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
 
     margin: 0;
 
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.8;
-
     color: var(--text-muted);
+
+    overflow-wrap: anywhere;
 }
-
-
-/* ========================================
-   LATEST SCRIPT FOOTER
-======================================== */
 
 .latest-note-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 20px;
 
     padding-top: 18px;
-
     border-top: 1px solid var(--border);
 
     color: var(--text-muted);
-
     font-size: 13px;
 }
 
 .latest-note-open {
     display: flex;
     align-items: center;
-
     gap: 8px;
 
     font-weight: 600;
+    white-space: nowrap;
 
     transition: gap 0.2s ease;
 }
@@ -391,35 +453,29 @@
 
 
 /* ========================================
-   FUTURE MODULE COMPATIBILITY
-======================================== */
-
-.home-left>.home-widget:not(.latest-note-widget) {
-    min-height: 260px;
-
-    padding: 24px;
-
-    display: flex;
-    flex-direction: column;
-}
-
-
-/* ========================================
-   HOME COAL
+   FURNACE WIDGET
 ======================================== */
 
 .home-main .journal-sidebar {
     position: static;
     width: 100%;
+    height: 100%;
 }
 
 .home-main .journal-sidebar-card {
-    height: 560px;
+    position: relative;
 
+    width: 100%;
     box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
+
+    padding: 28px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
 
     cursor: pointer;
 
@@ -431,97 +487,144 @@
 
 .home-main .journal-sidebar-card:hover {
     transform: translateY(-2px);
-
     border-color: var(--border);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
 
-    box-shadow:
-        0 12px 30px rgba(15, 23, 42, 0.08);
+.home-main .journal-sidebar-card:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 4px;
+}
+
+.coal-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.home-main .journal-sidebar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0;
+
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.coal-icon {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+}
+
+.home-main .journal-sidebar-subtitle {
+    margin: 8px 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
 }
 
 
 /* ========================================
-   CALENDAR NAVIGATION
+   LATEST JOURNAL ENTRY
 ======================================== */
 
-.home-main .calendar-nav {
-    cursor: pointer;
+.furnace-latest-content {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 30px 0;
 }
 
-.home-main .calendar-nav:hover {
-    transform: none;
+.furnace-entry-label {
+    display: block;
+    margin-bottom: 12px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+#furnace-entry-title {
+    margin: 0 0 16px;
+
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+
+    overflow-wrap: anywhere;
+}
+
+#furnace-entry-preview {
+    max-width: 850px;
+    max-height: 210px;
+    overflow: hidden;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+
+    margin: 0;
+
+    color: var(--text-muted);
+    font-size: 17px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
 }
 
 
 /* ========================================
-   MONTHLY COAL PROGRESS
+   FURNACE FOOTER
 ======================================== */
 
-.home-main .coal-month-progress {
-    margin-top: 20px;
-
-    padding-top: 16px;
-
-    border-top: 1px solid var(--border);
-}
-
-.coal-month-progress-header {
+.furnace-card-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
 
-    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
 
-    margin-bottom: 9px;
-}
-
-#coal-progress-label {
     color: var(--text-muted);
-
-    font-size: 15px;
-    font-weight: 400;
+    font-size: 13px;
 }
 
-#coal-progress-value {
-    color: var(--navy);
+.furnace-open {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 
-    font-size: 15px;
-    font-weight: 700;
-
+    font-weight: 600;
     white-space: nowrap;
+
+    transition: gap 0.2s ease;
 }
 
-.coal-progress-track {
-    width: 100%;
-    height: 10px;
-
-    overflow: hidden;
-
-    border-radius: 999px;
-
-    background: var(--background);
-}
-
-.coal-progress-bar {
-    width: 0%;
-    height: 100%;
-
-    border-radius: inherit;
-
-    background: var(--navy);
-
-    transition: width 0.3s ease;
+.journal-sidebar-card:hover .furnace-open {
+    gap: 11px;
 }
 
 
 /* ========================================
-   STREAK
+   LOCKED WIDGET
 ======================================== */
 
-.home-main .journal-sidebar-value {
-    margin-top: auto;
-
-    font-size: 18px;
-    font-weight: 700;
+.coal-widget-locked {
+    cursor: pointer;
 }
 
 
@@ -529,28 +632,41 @@
    TABLET
 ======================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
 
     .home-main .page-container {
         width: 92%;
     }
 
-    .os-dashboard {
-        grid-template-columns:
-            minmax(0, 2fr) minmax(280px, 1fr);
+    .home-top-widgets {
+        grid-template-columns: minmax(0, 1fr) 165px;
+        gap: 14px;
     }
 
-}
+    .dag-overview-widget {
+        padding: 20px;
+    }
 
+    .dag-overview-table tr {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
 
-/* ========================================
-   SMALL TABLET
-======================================== */
+    .dag-overview-table td {
+        font-size: 18px;
+    }
 
-@media (max-width: 850px) {
+    .coal-streak-widget {
+        padding: 17px;
+    }
 
-    .home-left {
-        grid-template-columns: 1fr;
+    .os-dashboard {
+        gap: 18px;
+    }
+
+    .latest-note-widget,
+    .home-main .journal-sidebar-card {
+        min-height: 430px;
     }
 
 }
@@ -562,21 +678,74 @@
 
 @media (max-width: 700px) {
 
+    .home-top-widgets {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .coal-streak-widget {
+        min-height: 90px;
+
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 16px;
+
+        padding: 14px 18px;
+    }
+
+    .coal-streak-header {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .coal-streak-header .widget-label {
+        margin: 0;
+    }
+
+    .coal-streak-icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .coal-streak-main {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+    }
+
+    .coal-streak-number {
+        font-size: 25px;
+    }
+
+    .coal-streak-number i {
+        font-size: 17px;
+    }
+
+    .coal-streak-footer {
+        padding: 0;
+        border: none;
+        justify-content: flex-end;
+    }
+
+    .coal-streak-footer>span {
+        display: none;
+    }
+
     .os-dashboard {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 20px;
     }
 
-    .home-left {
-        grid-template-columns: 1fr;
-    }
-
-    .home-right {
+    .latest-note-widget,
+    .home-main .journal-sidebar-card {
+        min-height: 380px;
         height: auto;
     }
 
-    .dag-overview-widget {
-        padding: 20px;
+    .home-main .journal-sidebar {
+        height: auto;
     }
 
     .dag-overview-table tbody {
@@ -604,23 +773,6 @@
 
     .dag-overview-table td {
         font-size: 18px;
-    }
-
-    .latest-note-widget {
-        min-height: 400px;
-        grid-column: auto;
-    }
-
-    .home-main .journal-sidebar {
-        height: auto;
-    }
-
-    .home-main .journal-sidebar-card {
-        height: auto;
-    }
-
-    .home-main .journal-sidebar-value {
-        margin-top: 0;
     }
 
 }
@@ -659,32 +811,38 @@
         font-size: 13px;
     }
 
-    .latest-note-widget {
+    .latest-note-widget,
+    .home-main .journal-sidebar-card {
         min-height: 360px;
         padding: 20px;
     }
 
-    .latest-note-header h2 {
+    .latest-note-header h2,
+    #furnace-entry-title {
         font-size: 22px;
     }
 
-    .latest-note-content {
+    .latest-note-content,
+    .furnace-latest-content {
         padding: 25px 0;
     }
 
-    .latest-note-content p {
-        font-size: 16px;
+    .latest-note-content p,
+    #furnace-entry-preview {
+        font-size: 15px;
         line-height: 1.7;
+        -webkit-line-clamp: 6;
     }
 
-    .latest-note-footer {
+    .latest-note-footer,
+    .furnace-card-footer {
         align-items: flex-start;
         flex-direction: column;
         gap: 10px;
     }
 
-    .home-main .journal-sidebar-card {
-        padding: 20px;
+    .home-main .journal-sidebar-title {
+        font-size: 22px;
     }
 
 }

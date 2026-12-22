@@ -1,4 +1,3 @@
-
 /* ========================================
    THEME SETTINGS
 ======================================== */
@@ -14,7 +13,6 @@ const THEME_STORAGE_KEY = "candarli-theme";
 
 
 import { auth } from "./firebase.js";
-import { syncPendingChanges } from "./db.js";
 
 import {
     onAuthStateChanged,
@@ -588,17 +586,8 @@ export function showNotification(message, duration = 2500) {
    NETWORK EVENTS
 ======================================== */
 
-window.addEventListener("online", async () => {
+window.addEventListener("online", () => {
     updateConnectionStatus();
-
-    console.log("Connection restored. Syncing...");
-
-    try {
-        await syncPendingChanges();
-        console.log("Pending changes synced.");
-    } catch (error) {
-        console.error("Automatic sync failed:", error);
-    }
 });
 
 

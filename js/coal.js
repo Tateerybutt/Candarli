@@ -1,853 +1,1275 @@
 
+// ========================================
+// ÇANDARLI OS HOME
+// ========================================
+
+import { auth } from "./firebase.js";
+
 import {
-    openDatabase,
-    getModuleRecords,
-    getModuleRecord,
-    saveModuleRecord
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+    loadModuleRecords
 } from "./db.js";
-
-import { auth, db as firestoreDB } from "./firebase.js";
-
-import {
-    doc,
-    getDoc
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
 
 /* ========================================
    CONFIGURATION
 ======================================== */
 
-const MODULE_NAME = "coal";
-const COAL_RECORD_ID = "state";
 const JOURNAL_MODULE = "journals";
+const SCRIPT_MODULE = "scripts";
+const COAL_MODULE = "coal";
 
-const STREAK_REWARD_DAYS = 7;
-const SMOLDERS_PER_REWARD = 1;
-const MAX_SMOLDERS = 3;
+const DAG_MODULES = Object.freeze({
+    transactions: "dag-transactions",
+    accounts: "dag-accounts"
+});
 
-const DEFAULT_COAL_DATA = {
-    id: COAL_RECORD_ID,
-    streak: 0,
-    smolders: 0,
-    rewardedMilestones: [],
-    protectedDates: [],
-    lastActiveDate: null
-};
+const OVERALL_PILLARS = [
+    "salah",
+    "journal",
+    "reading",
+    "turkish",
+    "chess"
+];
 
-
-/* ========================================
-   COAL ELEMENTS
-======================================== */
-
-const streakValue = document.querySelector("#streak-value");
-const streakLabel = document.querySelector("#streak-label");
-const smolderValue = document.querySelector("#smolder-value");
-const smolderLabel = document.querySelector("#smolder-label");
-
-const calendarPrev = document.querySelector("#calendar-prev");
-const calendarNext = document.querySelector("#calendar-next");
-const calendarMonth = document.querySelector("#calendar-month");
-const calendarGrid = document.querySelector("#coal-calendar-grid");
+const PRAYERS = [
+    "fajr",
+    "dhuhr",
+    "asr",
+    "maghrib",
+    "isha"
+];
 
 
 /* ========================================
-   CALENDAR STATE
+   STATE
 ======================================== */
 
-let calendarDate = new Date();
-calendarDate.setDate(1);
+let homeInitialized = false;
+let refreshInProgress = false;
+let refreshAgain = false;
+
+let currentUser = null;
+
+let dagTransactions = [];
+let dagAccounts = [];
+
+let coalRecords = {};
+let coalSettings = {};
+let journalRecords = [];
+
+
+/* ========================================
+   SECURITY SETTINGS
+======================================== */
+
+const PIN_STORAGE_KEY = "candarli-site-unlocked";
+
+function isSiteUnlocked() {
+    return sessionStorage.getItem(PIN_STORAGE_KEY) === "true";
+}
+
+
+/* ========================================
+   DOM ELEMENTS
+======================================== */
+
+// Greeting and date
+
+const greetingElement =
+    document.querySelector("#home-greeting");
+
+const dateElement =
+    document.querySelector("#os-date");
+
+
+// Latest Script
+
+const latestNoteTitle =
+    document.querySelector("#latest-note-title");
+
+const latestNotePreview =
+    document.querySelector("#latest-note-preview");
+
+const latestNoteDate =
+    document.querySelector("#latest-note-date");
+
+
+// Latest Journal Entry
+
+const furnaceEntryTitle =
+    document.querySelector("#furnace-entry-title");
+
+const furnaceEntryPreview =
+    document.querySelector("#furnace-entry-preview");
+
+const furnaceEntryDate =
+    document.querySelector("#furnace-entry-date");
+
+
+// Dağ
+
+const dagBalanceElement =
+    document.querySelector("#home-dag-balance");
+
+const dagIncomeElement =
+    document.querySelector("#home-dag-income");
+
+const dagExpensesElement =
+    document.querySelector("#home-dag-expenses");
+
+const dagSavingsElement =
+    document.querySelector("#home-dag-savings");
+
+
+// Coal overall streak
+
+const coalStreakElement =
+    document.querySelector("#home-coal-streak");
+
+
+/* ========================================
+   FURNACE WIDGET LOCK OVERLAY
+======================================== */
+
+function setupCoalWidgetLock() {
+    const card = document.querySelector("#home-coal-card");
+
+    if (!card || card.dataset.lockOverlaySetup === "true") {
+        return;
+    }
+
+    card.dataset.lockOverlaySetup = "true";
+    card.dataset.module = "journal";
+
+    const overlay = document.createElement("div");
+
+    overlay.className = "coal-lock-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+
+    overlay.innerHTML = `
+        <div class="coal-lock-content">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            <span>Unlock to view Furnace</span>
+        </div>
+    `;
+
+    const cardStyles = getComputedStyle(card);
+    const rootStyles = getComputedStyle(document.documentElement);
+
+    const isDark =
+        document.documentElement.dataset.theme === "dark";
+
+    let background = cardStyles.backgroundColor;
+
+    if (
+        !background ||
+        background === "transparent" ||
+        background === "rgba(0, 0, 0, 0)"
+    ) {
+        background = isDark ? "#111827" : "#ffffff";
+    }
+
+    const textColor =
+        rootStyles.getPropertyValue("--text-primary").trim() ||
+        (isDark ? "#F9FAFB" : "#111827");
+
+    const mutedColor =
+        rootStyles.getPropertyValue("--text-secondary").trim() ||
+        (isDark ? "#9CA3AF" : "#6B7280");
+
+    if (cardStyles.position === "static") {
+        card.style.position = "relative";
+    }
+
+    card.style.overflow = "hidden";
+
+    Object.assign(overlay.style, {
+        position: "absolute",
+        inset: "0",
+        zIndex: "20",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background,
+        borderRadius: "inherit",
+        cursor: "pointer",
+        padding: "20px",
+        boxSizing: "border-box"
+    });
+
+    const content =
+        overlay.querySelector(".coal-lock-content");
+
+    Object.assign(content.style, {
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "12px",
+        color: mutedColor,
+        textAlign: "center",
+        fontSize: "14px",
+        fontWeight: "500"
+    });
+
+    const icon = content.querySelector("i");
+
+    Object.assign(icon.style, {
+        fontSize: "32px",
+        color: textColor
+    });
+
+    card.appendChild(overlay);
+
+    function updateLockState() {
+        const locked = !isSiteUnlocked();
+
+        overlay.style.display = locked ? "flex" : "none";
+
+        overlay.setAttribute(
+            "aria-hidden",
+            String(!locked)
+        );
+
+        card.classList.toggle(
+            "coal-widget-locked",
+            locked
+        );
+
+        card.setAttribute(
+            "aria-label",
+            locked
+                ? "Furnace widget locked. Unlock to view Furnace."
+                : "Furnace widget. Open Furnace."
+        );
+
+        icon.className = locked
+            ? "fa-solid fa-lock"
+            : "fa-solid fa-lock-open";
+    }
+
+    updateLockState();
+
+    window.addEventListener(
+        "site-lock-state-changed",
+        updateLockState
+    );
+
+    window.addEventListener(
+        "components-loaded",
+        updateLockState
+    );
+}
 
 
 /* ========================================
    DATE HELPERS
 ======================================== */
 
-function normalizeDate(date) {
-    const normalized = new Date(date);
-    normalized.setHours(0, 0, 0, 0);
-    return normalized;
-}
+function normalizeDate(timestamp) {
+    if (!timestamp) return null;
 
-function getDateKey(date) {
-    return [
-        date.getFullYear(),
-        String(date.getMonth() + 1).padStart(2, "0"),
-        String(date.getDate()).padStart(2, "0")
-    ].join("-");
-}
+    let date;
 
-function parseDateKey(dateKey) {
-    if (typeof dateKey !== "string") return null;
+    if (timestamp instanceof Date) {
+        date = timestamp;
 
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey);
-    if (!match) return null;
-
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
-
-    const date = new Date(year, month - 1, day);
-    date.setHours(0, 0, 0, 0);
-
-    if (
-        date.getFullYear() !== year ||
-        date.getMonth() !== month - 1 ||
-        date.getDate() !== day
+    } else if (
+        typeof timestamp === "object" &&
+        typeof timestamp.toDate === "function"
     ) {
+        date = timestamp.toDate();
+
+    } else if (
+        typeof timestamp === "number"
+    ) {
+        date = new Date(
+            timestamp < 1e12
+                ? timestamp * 1000
+                : timestamp
+        );
+
+    } else if (typeof timestamp === "string") {
+        date = new Date(timestamp);
+
+    } else {
         return null;
     }
 
-    return date;
+    return Number.isNaN(date.getTime())
+        ? null
+        : date;
 }
 
-function addDays(date, amount) {
+
+function formatDate(timestamp) {
+    const date = normalizeDate(timestamp);
+
+    if (!date) return "";
+
+    return date.toLocaleDateString(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+}
+
+
+function updateDate() {
+    if (!dateElement) return;
+
+    dateElement.textContent =
+        formatDate(new Date());
+}
+
+
+/* ========================================
+   USER GREETING
+======================================== */
+
+function setupGreeting(user) {
+    if (!greetingElement || !user) return;
+
+    const name = user.displayName
+        ? user.displayName.trim().split(/\s+/)[0]
+        : "friend";
+
+    const hour = new Date().getHours();
+
+    let greetings;
+
+    if (hour >= 6 && hour < 12) {
+        greetings = [
+            "Good morning",
+            "Günaydın",
+            "Hello",
+            "Merhaba"
+        ];
+
+    } else if (hour >= 12 && hour < 18) {
+        greetings = [
+            "Good afternoon",
+            "İyi günler",
+            "Hello",
+            "Merhaba",
+            "Selam"
+        ];
+
+    } else if (hour >= 18 && hour < 22) {
+        greetings = [
+            "Good evening",
+            "İyi akşamlar",
+            "Hello",
+            "Merhaba",
+            "Selam"
+        ];
+
+    } else {
+        greetings = [
+            "İyi geceler",
+            "Good night",
+            "Hello",
+            "Merhaba",
+            "Still up"
+        ];
+    }
+
+    const greeting =
+        greetings[
+        Math.floor(Math.random() * greetings.length)
+        ];
+
+    greetingElement.textContent =
+        `${greeting}, ${name}.`;
+}
+
+
+/* ========================================
+   PLAIN TEXT PREVIEW
+======================================== */
+
+function getPlainTextPreview(content, maxLength = 280) {
+    const temp = document.createElement("div");
+
+    temp.innerHTML = content || "";
+
+    const text = (
+        temp.textContent ||
+        temp.innerText ||
+        ""
+    )
+        .replace(/\s+/g, " ")
+        .trim();
+
+    if (!text) {
+        return "This entry is empty.";
+    }
+
+    if (text.length <= maxLength) {
+        return text;
+    }
+
+    return text.slice(0, maxLength).trim() + "…";
+}
+
+
+/* ========================================
+   GET LATEST RECORD
+======================================== */
+
+function getLatestRecord(records) {
+    if (!Array.isArray(records) || !records.length) {
+        return null;
+    }
+
+    return [...records].sort((a, b) => {
+        const dateA = normalizeDate(
+            a.updatedAt || a.createdAt
+        )?.getTime() || 0;
+
+        const dateB = normalizeDate(
+            b.updatedAt || b.createdAt
+        )?.getTime() || 0;
+
+        return dateB - dateA;
+    })[0];
+}
+
+
+/* ========================================
+   LOAD LATEST SCRIPT
+======================================== */
+
+async function loadLatestScript() {
+    if (
+        !latestNoteTitle &&
+        !latestNotePreview &&
+        !latestNoteDate
+    ) {
+        return;
+    }
+
+    try {
+        const user = currentUser;
+
+        if (!user) return;
+
+        const scripts = await loadModuleRecords(SCRIPT_MODULE);
+
+        if (currentUser?.uid !== user.uid) return;
+
+        const latestScript = getLatestRecord(scripts);
+
+        if (!latestScript) {
+            if (latestNoteTitle) {
+                latestNoteTitle.textContent = "No Scripts yet";
+            }
+
+            if (latestNotePreview) {
+                latestNotePreview.textContent =
+                    "Your latest Script will appear here.";
+            }
+
+            if (latestNoteDate) {
+                latestNoteDate.textContent = "Start writing";
+            }
+
+            return;
+        }
+
+        if (latestNoteTitle) {
+            latestNoteTitle.textContent =
+                latestScript.title?.trim() ||
+                "Untitled Script";
+        }
+
+        if (latestNotePreview) {
+            latestNotePreview.textContent =
+                getPlainTextPreview(latestScript.content);
+        }
+
+        if (latestNoteDate) {
+            latestNoteDate.textContent = formatDate(
+                latestScript.updatedAt ||
+                latestScript.createdAt
+            );
+        }
+
+    } catch (error) {
+        console.error(
+            "Failed to load latest Script:",
+            error
+        );
+    }
+}
+
+
+/* ========================================
+   LOAD LATEST JOURNAL ENTRY
+======================================== */
+
+async function loadLatestJournalEntry() {
+    if (
+        !furnaceEntryTitle &&
+        !furnaceEntryPreview &&
+        !furnaceEntryDate
+    ) {
+        return;
+    }
+
+    try {
+        const user = currentUser;
+
+        if (!user) return;
+
+        const journals = await loadModuleRecords(JOURNAL_MODULE);
+
+        if (currentUser?.uid !== user.uid) return;
+
+        const latestEntry = getLatestRecord(journals);
+
+        if (!latestEntry) {
+            if (furnaceEntryTitle) {
+                furnaceEntryTitle.textContent =
+                    "No entries yet";
+            }
+
+            if (furnaceEntryPreview) {
+                furnaceEntryPreview.textContent =
+                    "Your latest journal entry will appear here.";
+            }
+
+            if (furnaceEntryDate) {
+                furnaceEntryDate.textContent =
+                    "Start journaling";
+            }
+
+            return;
+        }
+
+        if (furnaceEntryTitle) {
+            furnaceEntryTitle.textContent =
+                latestEntry.title?.trim() ||
+                "Untitled Entry";
+        }
+
+        if (furnaceEntryPreview) {
+            furnaceEntryPreview.textContent =
+                getPlainTextPreview(latestEntry.content);
+        }
+
+        if (furnaceEntryDate) {
+            furnaceEntryDate.textContent = formatDate(
+                latestEntry.updatedAt ||
+                latestEntry.createdAt
+            );
+        }
+
+    } catch (error) {
+        console.error(
+            "Failed to load latest Journal entry:",
+            error
+        );
+    }
+}
+
+
+/* ========================================
+   COAL DATE HELPERS
+======================================== */
+
+function coalDateKey(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+function coalDateFromKey(key) {
+    const [year, month, day] = key.split("-").map(Number);
+
+    return new Date(year, month - 1, day);
+}
+
+
+function coalAddDays(date, amount) {
     const result = new Date(date);
+
     result.setDate(result.getDate() + amount);
-    result.setHours(0, 0, 0, 0);
+
     return result;
 }
 
-function getCalendarDate() {
-    return new Date(calendarDate);
-}
 
-
-/* ========================================
-   NORMALIZE COAL DATA
-======================================== */
-
-function normalizeCoalData(data = {}) {
-    const streak = Number(data.streak);
-    const smolders = Number(data.smolders);
-
-    const protectedDates = Array.isArray(data.protectedDates)
-        ? data.protectedDates.filter(date => parseDateKey(date))
-        : [];
-
-    const rewardedMilestones = Array.isArray(data.rewardedMilestones)
-        ? data.rewardedMilestones
-            .map(Number)
-            .filter(value => Number.isFinite(value) && value > 0)
-            .map(Math.floor)
-        : [];
-
-    return {
-        id: COAL_RECORD_ID,
-
-        streak: Number.isFinite(streak)
-            ? Math.max(0, Math.floor(streak))
-            : 0,
-
-        smolders: Number.isFinite(smolders)
-            ? Math.max(0, Math.min(Math.floor(smolders), MAX_SMOLDERS))
-            : 0,
-
-        rewardedMilestones: [...new Set(rewardedMilestones)],
-
-        protectedDates: [...new Set(protectedDates)],
-
-        lastActiveDate: parseDateKey(data.lastActiveDate)
-            ? data.lastActiveDate
-            : null
-    };
-}
-
-
-/* ========================================
-   LEGACY LOCAL CACHE
-======================================== */
-
-function getCachedCoalData() {
-    try {
-        const cached = JSON.parse(
-            localStorage.getItem("coal-user-data") || "null"
-        );
-
-        return cached ? normalizeCoalData(cached) : null;
-    } catch (error) {
-        console.error("Failed to read legacy Coal cache:", error);
-        return null;
-    }
-}
-
-function cacheCoalData(data) {
-    try {
-        localStorage.setItem(
-            "coal-user-data",
-            JSON.stringify(normalizeCoalData(data))
-        );
-    } catch (error) {
-        console.error("Failed to cache Coal data:", error);
-    }
-}
-
-
-/* ========================================
-   LEGACY FIRESTORE MIGRATION
-======================================== */
-
-async function getLegacyFirestoreCoalData() {
-    const user = auth.currentUser;
-
-    if (!user || !navigator.onLine) return null;
-
-    try {
-        const userRef = doc(firestoreDB, "users", user.uid);
-        const snapshot = await getDoc(userRef);
-
-        if (!snapshot.exists()) return null;
-
-        const data = snapshot.data();
-
-        const hasCoalFields = [
-            "streak",
-            "smolders",
-            "rewardedMilestones",
-            "protectedDates",
-            "lastActiveDate"
-        ].some(key => Object.prototype.hasOwnProperty.call(data, key));
-
-        if (!hasCoalFields) return null;
-
-        return normalizeCoalData(data);
-    } catch (error) {
-        console.error("Legacy Coal migration read failed:", error);
-        return null;
-    }
-}
-
-
-/* ========================================
-   GET COAL DATA
-======================================== */
-
-async function getCoalData() {
-    await openDatabase();
-
-    const user = auth.currentUser;
-
-    if (!user) {
-        return getCachedCoalData() || { ...DEFAULT_COAL_DATA };
-    }
-
-    /*
-       New database record is the primary source.
-    */
-
-    const storedRecord = await getModuleRecord(
-        MODULE_NAME,
-        COAL_RECORD_ID
-    );
-
-    if (storedRecord) {
-        const normalized = normalizeCoalData(storedRecord);
-        cacheCoalData(normalized);
-        return normalized;
-    }
-
-    /*
-       First migration fallback:
-       preserve any locally cached Coal state.
-    */
-
-    const cachedData = getCachedCoalData();
-
-    if (cachedData) {
-        await saveModuleRecord(MODULE_NAME, cachedData);
-        cacheCoalData(cachedData);
-        return cachedData;
-    }
-
-    /*
-       Second migration fallback:
-       read the old users/{uid} Firestore document.
-       The old document is never modified or deleted.
-    */
-
-    const legacyCloudData = await getLegacyFirestoreCoalData();
-
-    if (legacyCloudData) {
-        await saveModuleRecord(MODULE_NAME, legacyCloudData);
-        cacheCoalData(legacyCloudData);
-        return legacyCloudData;
-    }
-
-    return { ...DEFAULT_COAL_DATA };
-}
-
-
-/* ========================================
-   SAVE COAL DATA
-======================================== */
-
-async function saveCoalData(data) {
-    const user = auth.currentUser;
-
-    if (!user) {
-        console.warn("Coal data was not saved: no authenticated user.");
-        return false;
-    }
-
-    const coalData = normalizeCoalData(data);
-
-    try {
-        await saveModuleRecord(MODULE_NAME, coalData);
-        cacheCoalData(coalData);
-
-        window.dispatchEvent(
-            new CustomEvent("coal-updated")
-        );
-
-        return true;
-    } catch (error) {
-        console.error("Failed to save Coal data:", error);
-        return false;
-    }
-}
-
-
-/* ========================================
-   GET JOURNAL ENTRY DATES
-======================================== */
-
-function getEntryDates(entries) {
+function getCoalJournalDates() {
     const dates = new Set();
 
-    entries.forEach(entry => {
-        if (!entry?.createdAt) return;
+    for (const entry of journalRecords) {
+        // Match the Coal module's original date selection.
+        const timestamp = entry.createdAt || entry.updatedAt;
 
-        let date;
+        const date = normalizeDate(timestamp);
 
-        if (entry.createdAt instanceof Date) {
-            date = new Date(entry.createdAt);
-        } else if (typeof entry.createdAt?.toDate === "function") {
-            date = entry.createdAt.toDate();
-        } else {
-            date = new Date(entry.createdAt);
+        if (date) {
+            dates.add(coalDateKey(date));
         }
-
-        if (Number.isNaN(date.getTime())) return;
-
-        dates.add(getDateKey(date));
-    });
+    }
 
     return dates;
 }
 
 
 /* ========================================
-   CALCULATE STREAK
+   COAL OVERALL COMPLETION
 ======================================== */
 
-function calculateStreak(entryDates, coalData) {
-    const today = normalizeDate(new Date());
-    const todayKey = getDateKey(today);
-
-    let streak = coalData.streak;
-    let smolders = coalData.smolders;
-
-    const protectedDates = new Set(coalData.protectedDates || []);
-
-    let lastActiveDate = coalData.lastActiveDate;
-
-    /*
-       FIRST-TIME MIGRATION
-
-       Preserve the existing streak.
-       Use the latest journal date as the baseline.
-    */
-
-    if (!lastActiveDate) {
-        const sortedEntryDates = [...entryDates]
-            .map(parseDateKey)
-            .filter(Boolean)
-            .sort((a, b) => a.getTime() - b.getTime());
-
-        if (!sortedEntryDates.length) {
-            return {
-                streak,
-                smolders,
-                protectedDates: [...protectedDates],
-                lastActiveDate: null
-            };
-        }
-
-        lastActiveDate = getDateKey(
-            sortedEntryDates[sortedEntryDates.length - 1]
-        );
-
-        return {
-            streak,
-            smolders,
-            protectedDates: [...protectedDates],
-            lastActiveDate
-        };
-    }
-
-    let lastProcessedDate = parseDateKey(lastActiveDate);
-
-    if (!lastProcessedDate) {
-        return {
-            streak,
-            smolders,
-            protectedDates: [...protectedDates],
-            lastActiveDate: null
-        };
-    }
-
-    /*
-       Today's missing entry never consumes a Smolder.
-    */
-
-    const processUntil = entryDates.has(todayKey)
-        ? today
-        : addDays(today, -1);
-
-    if (lastProcessedDate >= processUntil) {
-        return {
-            streak,
-            smolders,
-            protectedDates: [...protectedDates],
-            lastActiveDate
-        };
-    }
-
-    let cursor = addDays(lastProcessedDate, 1);
-
-    while (cursor <= processUntil) {
-        const dateKey = getDateKey(cursor);
-        const hasEntry = entryDates.has(dateKey);
-
-        if (hasEntry) {
-            streak = streak > 0 ? streak + 1 : 1;
-
-            console.log(
-                `Coal: ${dateKey} fueled. Streak = ${streak}`
-            );
-        } else if (protectedDates.has(dateKey)) {
-            console.log(
-                `Coal: ${dateKey} already protected.`
-            );
-        } else if (smolders > 0 && streak > 0) {
-            smolders--;
-            protectedDates.add(dateKey);
-
-            console.log(
-                `Coal: Smolder consumed for ${dateKey}. Streak preserved at ${streak}.`
-            );
-        } else {
-            streak = 0;
-
-            console.log(
-                `Coal: Streak broken on ${dateKey}.`
-            );
-        }
-
-        lastProcessedDate = cursor;
-        cursor = addDays(cursor, 1);
-    }
-
-    lastActiveDate = getDateKey(lastProcessedDate);
-
-    return {
-        streak,
-        smolders,
-        protectedDates: [...protectedDates],
-        lastActiveDate
-    };
-}
-
-
-/* ========================================
-   PROCESS STREAK REWARDS
-======================================== */
-
-async function processStreakRewards(
-    rawStreak,
-    coalData,
-    protectedDates,
-    lastActiveDate
-) {
-    let smolders = coalData.smolders;
-
-    let rewardedMilestones = [
-        ...coalData.rewardedMilestones
-    ];
-
-    rewardedMilestones = rewardedMilestones.filter(
-        milestone => milestone <= rawStreak
+function isCoalSalahComplete(record) {
+    return PRAYERS.every(prayer =>
+        record?.salah?.[prayer]?.offered === true
     );
+}
 
-    const earnedMilestones = [];
 
-    for (
-        let milestone = STREAK_REWARD_DAYS;
-        milestone <= rawStreak;
-        milestone += STREAK_REWARD_DAYS
-    ) {
-        earnedMilestones.push(milestone);
+function isCoalPillarComplete(
+    pillar,
+    key,
+    record,
+    journalDates
+) {
+    switch (pillar) {
+
+        case "salah":
+            return isCoalSalahComplete(record);
+
+        case "journal":
+            return journalDates.has(key);
+
+        case "reading":
+        case "turkish":
+        case "chess":
+            return record?.[pillar]?.done === true;
+
+        default:
+            return false;
     }
-
-    for (const milestone of earnedMilestones) {
-        if (rewardedMilestones.includes(milestone)) continue;
-
-        rewardedMilestones.push(milestone);
-
-        smolders = Math.min(
-            smolders + SMOLDERS_PER_REWARD,
-            MAX_SMOLDERS
-        );
-
-        console.log(
-            `Coal milestone reached: ${milestone} days. +${SMOLDERS_PER_REWARD} Smolder.`
-        );
-    }
-
-    rewardedMilestones.sort((a, b) => a - b);
-
-    const newProtectedDates = [
-        ...new Set(protectedDates)
-    ].sort();
-
-    const updatedCoal = normalizeCoalData({
-        streak: rawStreak,
-        smolders,
-        rewardedMilestones,
-        protectedDates: newProtectedDates,
-        lastActiveDate
-    });
-
-    const changed =
-        coalData.streak !== updatedCoal.streak ||
-        coalData.smolders !== updatedCoal.smolders ||
-        JSON.stringify(coalData.rewardedMilestones) !==
-        JSON.stringify(updatedCoal.rewardedMilestones) ||
-        JSON.stringify(coalData.protectedDates) !==
-        JSON.stringify(updatedCoal.protectedDates) ||
-        coalData.lastActiveDate !== updatedCoal.lastActiveDate;
-
-    if (changed) {
-        await saveCoalData(updatedCoal);
-    }
-
-    return updatedCoal;
 }
 
 
 /* ========================================
-   UPDATE COAL UI
+   COAL OVERALL STREAK CALCULATION
 ======================================== */
 
-function updateCoalUI(streak, smolders) {
-    if (streakValue) streakValue.textContent = streak;
-    if (streakLabel) streakLabel.textContent = "days";
+function getCoalOverallStreak() {
+    const journalDates = getCoalJournalDates();
 
-    if (smolderValue) smolderValue.textContent = smolders;
-    if (smolderLabel) smolderLabel.textContent = "Smolders";
+    const allDates = new Set([
+        ...Object.keys(coalRecords),
+        ...journalDates
+    ]);
+
+    const completedDates = new Set();
+
+    for (const key of allDates) {
+
+        if (key === "settings") continue;
+
+        const record = coalRecords[key] || {};
+
+        const complete = OVERALL_PILLARS.every(pillar =>
+            isCoalPillarComplete(
+                pillar,
+                key,
+                record,
+                journalDates
+            )
+        );
+
+        if (complete) {
+            completedDates.add(key);
+        }
+    }
+
+    // Match Coal's today/yesterday streak behaviour.
+
+    const today = coalDateFromKey(coalDateKey());
+
+    let cursor = completedDates.has(coalDateKey(today))
+        ? today
+        : coalAddDays(today, -1);
+
+    let streak = 0;
+
+    const resetDate =
+        coalSettings.overallResetDate || null;
+
+    while (true) {
+
+        const key = coalDateKey(cursor);
+
+        if (resetDate && key <= resetDate) {
+            break;
+        }
+
+        if (!completedDates.has(key)) {
+            break;
+        }
+
+        streak++;
+
+        cursor = coalAddDays(cursor, -1);
+    }
+
+    return streak;
 }
 
 
 /* ========================================
-   RENDER CALENDAR
+   RENDER COAL STREAK
 ======================================== */
 
-async function renderCalendar() {
-    if (!calendarGrid) return;
+function renderCoalStreak() {
+    if (!coalStreakElement) return;
+
+    coalStreakElement.textContent =
+        String(getCoalOverallStreak());
+}
+
+
+/* ========================================
+   LOAD COAL OVERVIEW
+======================================== */
+
+async function loadCoalOverview() {
+    if (!coalStreakElement) return;
+
+    const user = currentUser;
+
+    if (!user) return;
 
     try {
-        const entries = await getModuleRecords(JOURNAL_MODULE);
-        const entryDates = getEntryDates(entries);
+        const [coalData, journals] = await Promise.all([
+            loadModuleRecords(COAL_MODULE),
+            loadModuleRecords(JOURNAL_MODULE)
+        ]);
 
-        const coalData = await getCoalData();
+        // Prevent outdated requests updating another session.
 
-        const streakData = calculateStreak(
-            entryDates,
-            coalData
-        );
+        if (currentUser?.uid !== user.uid) return;
 
-        const updatedCoal = await processStreakRewards(
-            streakData.streak,
-            {
-                ...coalData,
-                smolders: streakData.smolders,
-                protectedDates: streakData.protectedDates,
-                lastActiveDate: streakData.lastActiveDate
-            },
-            streakData.protectedDates,
-            streakData.lastActiveDate
-        );
+        coalRecords = {};
+        coalSettings = {};
 
-        updateCoalUI(
-            updatedCoal.streak,
-            updatedCoal.smolders
-        );
+        journalRecords = Array.isArray(journals)
+            ? journals
+            : [];
 
-        const year = calendarDate.getFullYear();
-        const month = calendarDate.getMonth();
+        for (const record of coalData || []) {
 
-        if (calendarMonth) {
-            calendarMonth.textContent =
-                calendarDate.toLocaleDateString(undefined, {
-                    month: "long",
-                    year: "numeric"
-                });
-        }
-
-        const firstDay = new Date(year, month, 1);
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-        const startingDay = (firstDay.getDay() + 6) % 7;
-        const today = normalizeDate(new Date());
-
-        calendarGrid.innerHTML = "";
-
-        for (let i = 0; i < startingDay; i++) {
-            const emptyDay = document.createElement("div");
-            emptyDay.className = "calendar-day empty";
-            calendarGrid.appendChild(emptyDay);
-        }
-
-        for (let day = 1; day <= daysInMonth; day++) {
-            const date = new Date(year, month, day);
-            date.setHours(0, 0, 0, 0);
-
-            const dateKey = getDateKey(date);
-            const hasEntry = entryDates.has(dateKey);
-            const isProtected = updatedCoal.protectedDates.includes(dateKey);
-
-            const dayElement = document.createElement("div");
-            dayElement.className = "calendar-day";
-
-            const dateLabel = date.toLocaleDateString(undefined, {
-                month: "long",
-                day: "numeric"
-            });
-
-            if (date > today) {
-                dayElement.classList.add("future");
-
-                dayElement.innerHTML = `
-                    <span class="calendar-day-number">${day}</span>
-                    <span class="calendar-tooltip">${dateLabel}</span>
-                `;
-            } else if (hasEntry) {
-                dayElement.classList.add("fuel");
-
-                dayElement.innerHTML = `
-                    <img
-                        src="assets/icons/coal-burning.png"
-                        alt=""
-                        class="calendar-coal-icon"
-                    >
-                    <span class="calendar-tooltip">
-                        ${dateLabel}<br>Fueled
-                    </span>
-                `;
-            } else if (isProtected) {
-                dayElement.classList.add("protected");
-
-                dayElement.innerHTML = `
-                    <img
-                        src="assets/icons/coal-ember.png"
-                        alt=""
-                        class="calendar-coal-icon"
-                    >
-                    <span class="calendar-tooltip">
-                        ${dateLabel}<br>Smolder Protected
-                    </span>
-                `;
-            } else if (date.getTime() === today.getTime()) {
-                dayElement.classList.add("today");
-
-                dayElement.innerHTML = `
-                    <img
-                        src="assets/icons/coal-ember.png"
-                        alt=""
-                        class="calendar-coal-icon"
-                    >
-                    <span class="calendar-tooltip">
-                        ${dateLabel}<br>Not Fueled today
-                    </span>
-                `;
-            } else {
-                dayElement.classList.add("cold");
-
-                dayElement.innerHTML = `
-                    <img
-                        src="assets/icons/coal-frozen.png"
-                        alt=""
-                        class="calendar-coal-icon"
-                    >
-                    <span class="calendar-tooltip">
-                        ${dateLabel}<br>Not Fueled
-                    </span>
-                `;
+            if (record.id === "settings") {
+                coalSettings = record;
+                continue;
             }
 
-            calendarGrid.appendChild(dayElement);
+            if (record.id) {
+                coalRecords[record.id] = record;
+            }
         }
 
-        window.dispatchEvent(
-            new CustomEvent("coal-calendar-updated")
-        );
+        renderCoalStreak();
 
     } catch (error) {
-        console.error("Failed to render Coal calendar:", error);
+        console.error(
+            "Failed to load Coal overview:",
+            error
+        );
+
+        coalStreakElement.textContent = "—";
     }
 }
 
 
 /* ========================================
-   CURRENT COAL STATS
+   DAĞ HELPERS
 ======================================== */
 
-async function getCurrentCoalStats() {
-    const entries = await getModuleRecords(JOURNAL_MODULE);
-    const entryDates = getEntryDates(entries);
+function number(value) {
+    const parsed = Number(value);
 
-    const coalData = await getCoalData();
+    return Number.isFinite(parsed)
+        ? parsed
+        : 0;
+}
 
-    const streakData = calculateStreak(
-        entryDates,
-        coalData
+
+function money(value) {
+    return new Intl.NumberFormat("en-PK", {
+        style: "currency",
+        currency: "PKR",
+        maximumFractionDigits: 0
+    }).format(number(value));
+}
+
+
+function parseDagDate(value) {
+    if (!value) return null;
+
+    if (
+        typeof value === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(value)
+    ) {
+        const [year, month, day] =
+            value.split("-").map(Number);
+
+        const date = new Date(
+            year,
+            month - 1,
+            day
+        );
+
+        if (
+            date.getFullYear() !== year ||
+            date.getMonth() !== month - 1 ||
+            date.getDate() !== day
+        ) {
+            return null;
+        }
+
+        return date;
+    }
+
+    return normalizeDate(value);
+}
+
+
+function isInCurrentMonth(record) {
+    const date = parseDagDate(record.date);
+
+    if (!date) return false;
+
+    const now = new Date();
+
+    return (
+        date.getMonth() === now.getMonth() &&
+        date.getFullYear() === now.getFullYear()
     );
-
-    const updatedCoal = await processStreakRewards(
-        streakData.streak,
-        {
-            ...coalData,
-            smolders: streakData.smolders,
-            protectedDates: streakData.protectedDates,
-            lastActiveDate: streakData.lastActiveDate
-        },
-        streakData.protectedDates,
-        streakData.lastActiveDate
-    );
-
-    return {
-        streak: updatedCoal.streak,
-        smolders: updatedCoal.smolders
-    };
 }
 
 
 /* ========================================
-   CALENDAR NAVIGATION
+   DAĞ CALCULATIONS
 ======================================== */
 
-calendarPrev?.addEventListener("click", event => {
-    event.stopPropagation();
-
-    calendarDate.setMonth(
-        calendarDate.getMonth() - 1
+function getAccountTransactions(accountId) {
+    return dagTransactions.filter(
+        transaction =>
+            transaction.accountId === accountId
     );
+}
 
-    renderCalendar();
-});
 
-calendarNext?.addEventListener("click", event => {
-    event.stopPropagation();
+function getAccountBalance(account) {
+    const openingBalance =
+        number(account.openingBalance);
 
-    calendarDate.setMonth(
-        calendarDate.getMonth() + 1
+    const transactionBalance =
+        getAccountTransactions(account.id).reduce(
+            (total, transaction) => {
+                const amount = number(transaction.amount);
+
+                if (transaction.type === "income") {
+                    return total + amount;
+                }
+
+                if (transaction.type === "expense") {
+                    return total - amount;
+                }
+
+                return total;
+            },
+            0
+        );
+
+    return openingBalance + transactionBalance;
+}
+
+
+function getTotalBalance() {
+    return dagAccounts.reduce(
+        (total, account) =>
+            total + getAccountBalance(account),
+        0
     );
+}
 
-    renderCalendar();
-});
+
+function getMonthTransactions() {
+    return dagTransactions.filter(
+        isInCurrentMonth
+    );
+}
+
+
+function getMonthIncome() {
+    return getMonthTransactions()
+        .filter(transaction =>
+            transaction.type === "income"
+        )
+        .reduce(
+            (total, transaction) =>
+                total + number(transaction.amount),
+            0
+        );
+}
+
+
+function getMonthExpenses() {
+    return getMonthTransactions()
+        .filter(transaction =>
+            transaction.type === "expense"
+        )
+        .reduce(
+            (total, transaction) =>
+                total + number(transaction.amount),
+            0
+        );
+}
+
+
+function getMonthNetSavings() {
+    return getMonthIncome() - getMonthExpenses();
+}
 
 
 /* ========================================
-   EVENTS
+   RENDER DAĞ OVERVIEW
 ======================================== */
 
-window.addEventListener("journal-updated", renderCalendar);
-window.addEventListener("coal-updated", renderCalendar);
-window.addEventListener("database-ready", renderCalendar);
-
-window.addEventListener("online", () => {
-    renderCalendar();
-});
-
-
-/* ========================================
-   INITIALIZATION
-======================================== */
-
-let coalInitialized = false;
-
-async function initializeCoal() {
-    if (coalInitialized) {
-        await renderCalendar();
+function renderDagOverview() {
+    if (
+        !dagBalanceElement &&
+        !dagIncomeElement &&
+        !dagExpensesElement &&
+        !dagSavingsElement
+    ) {
         return;
     }
 
-    coalInitialized = true;
+    if (dagBalanceElement) {
+        dagBalanceElement.textContent =
+            money(getTotalBalance());
+    }
 
-    try {
-        await openDatabase();
-        await renderCalendar();
-    } catch (error) {
-        console.error("Failed to initialize Coal:", error);
+    if (dagIncomeElement) {
+        dagIncomeElement.textContent =
+            money(getMonthIncome());
+    }
+
+    if (dagExpensesElement) {
+        dagExpensesElement.textContent =
+            money(getMonthExpenses());
+    }
+
+    if (dagSavingsElement) {
+        dagSavingsElement.textContent =
+            money(getMonthNetSavings());
     }
 }
 
-document.addEventListener(
-    "DOMContentLoaded",
-    initializeCoal
+
+/* ========================================
+   LOAD DAĞ OVERVIEW
+======================================== */
+
+async function loadDagOverview() {
+    if (
+        !dagBalanceElement &&
+        !dagIncomeElement &&
+        !dagExpensesElement &&
+        !dagSavingsElement
+    ) {
+        return;
+    }
+
+    try {
+        const user = currentUser;
+
+        if (!user) return;
+
+        const [transactions, accounts] = await Promise.all([
+            loadModuleRecords(DAG_MODULES.transactions),
+            loadModuleRecords(DAG_MODULES.accounts)
+        ]);
+
+        if (currentUser?.uid !== user.uid) return;
+
+        dagTransactions = Array.isArray(transactions)
+            ? transactions
+            : [];
+
+        dagAccounts = Array.isArray(accounts)
+            ? accounts
+            : [];
+
+        renderDagOverview();
+
+    } catch (error) {
+        console.error(
+            "Failed to load Dağ Overview:",
+            error
+        );
+    }
+}
+
+
+/* ========================================
+   REFRESH HOME DATA
+======================================== */
+
+async function refreshHomeData() {
+    if (!currentUser) return;
+
+    if (refreshInProgress) {
+        refreshAgain = true;
+        return;
+    }
+
+    refreshInProgress = true;
+
+    try {
+        await Promise.all([
+            loadLatestScript(),
+            loadLatestJournalEntry(),
+            loadDagOverview(),
+            loadCoalOverview()
+        ]);
+
+    } catch (error) {
+        console.error(
+            "Failed to refresh Çandarli Home:",
+            error
+        );
+
+    } finally {
+        refreshInProgress = false;
+
+        if (refreshAgain && currentUser) {
+            refreshAgain = false;
+
+            queueMicrotask(() => {
+                refreshHomeData();
+            });
+        }
+    }
+}
+
+
+/* ========================================
+   FURNACE CARD NAVIGATION
+======================================== */
+
+const coalCard =
+    document.querySelector("#home-coal-card");
+
+
+function openFurnace() {
+    if (isSiteUnlocked()) {
+        window.location.href = "journal.html";
+        return;
+    }
+
+    window.dispatchEvent(
+        new CustomEvent("request-protected-module", {
+            detail: {
+                destination: "journal.html"
+            }
+        })
+    );
+}
+
+
+coalCard?.addEventListener("click", openFurnace);
+
+coalCard?.addEventListener("keydown", event => {
+    if (
+        event.key === "Enter" ||
+        event.key === " "
+    ) {
+        event.preventDefault();
+        openFurnace();
+    }
+});
+
+
+/* ========================================
+   INITIALIZE
+======================================== */
+
+function initializeHome() {
+    if (homeInitialized) return;
+
+    homeInitialized = true;
+
+    setupCoalWidgetLock();
+
+    updateDate();
+
+    if (auth.currentUser) {
+        setupGreeting(auth.currentUser);
+    }
+}
+
+
+/* ========================================
+   AUTHENTICATION
+======================================== */
+
+onAuthStateChanged(auth, async user => {
+    const previousUserId = currentUser?.uid || null;
+    const nextUserId = user?.uid || null;
+
+    currentUser = user;
+
+    if (previousUserId !== nextUserId) {
+        refreshAgain = false;
+
+        dagTransactions = [];
+        dagAccounts = [];
+
+        coalRecords = {};
+        coalSettings = {};
+        journalRecords = [];
+    }
+
+    if (!user) {
+
+        if (latestNoteTitle) {
+            latestNoteTitle.textContent =
+                "Sign in to continue";
+        }
+
+        if (latestNotePreview) {
+            latestNotePreview.textContent = "";
+        }
+
+        if (latestNoteDate) {
+            latestNoteDate.textContent = "";
+        }
+
+        if (furnaceEntryTitle) {
+            furnaceEntryTitle.textContent =
+                "Sign in to continue";
+        }
+
+        if (furnaceEntryPreview) {
+            furnaceEntryPreview.textContent = "";
+        }
+
+        if (furnaceEntryDate) {
+            furnaceEntryDate.textContent = "";
+        }
+
+        dagTransactions = [];
+        dagAccounts = [];
+
+        coalRecords = {};
+        coalSettings = {};
+        journalRecords = [];
+
+        if (coalStreakElement) {
+            coalStreakElement.textContent = "—";
+        }
+
+        renderDagOverview();
+
+        return;
+    }
+
+    setupGreeting(user);
+
+    await refreshHomeData();
+});
+
+
+/* ========================================
+   JOURNAL UPDATED
+======================================== */
+
+window.addEventListener("journal-updated", () => {
+    loadLatestJournalEntry();
+    loadCoalOverview();
+});
+
+
+/* ========================================
+   SCRIPT UPDATED
+======================================== */
+
+window.addEventListener("script-updated", () => {
+    loadLatestScript();
+});
+
+
+/* ========================================
+   SCRIPT SYNC STATUS
+======================================== */
+
+window.addEventListener(
+    "script-sync-status-changed",
+    () => {
+        loadLatestScript();
+    }
 );
 
 
 /* ========================================
-   DEV TEST
+   COAL UPDATED
 ======================================== */
 
-window.testSmolder = function () {
-    const today = normalizeDate(new Date());
-    const yesterday = addDays(today, -1);
-    const dayBefore = addDays(today, -2);
-
-    const fakeEntryDates = new Set([
-        getDateKey(dayBefore)
-    ]);
-
-    const fakeCoalData = {
-        streak: 13,
-        smolders: 1,
-        rewardedMilestones: [7],
-        protectedDates: [],
-        lastActiveDate: getDateKey(dayBefore)
-    };
-
-    console.group("Çandarli Smolder Test");
-
-    const result = calculateStreak(
-        fakeEntryDates,
-        fakeCoalData
-    );
-
-    console.log("Result:", result);
-
-    const passed =
-        result.streak === 13 &&
-        result.smolders === 0 &&
-        result.protectedDates.includes(getDateKey(yesterday));
-
-    console.log(
-        passed ? "TEST PASSED" : "TEST FAILED"
-    );
-
-    console.groupEnd();
-
-    return result;
-};
+window.addEventListener("coal-updated", () => {
+    loadCoalOverview();
+});
 
 
 /* ========================================
-   EXPORTS
+   DATABASE READY
 ======================================== */
 
-export {
-    getCurrentCoalStats,
-    getCalendarDate
-};
+window.addEventListener("database-ready", () => {
+    refreshHomeData();
+});
+
+
+/* ========================================
+   ONLINE
+======================================== */
+
+window.addEventListener("online", () => {
+    setTimeout(() => {
+        refreshHomeData();
+    }, 1000);
+});
+
+
+/* ========================================
+   PAGE BECOMES VISIBLE
+======================================== */
+
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+        refreshHomeData();
+    }
+});
+
+
+/* ========================================
+   START
+======================================== */
+
+initializeHome();
